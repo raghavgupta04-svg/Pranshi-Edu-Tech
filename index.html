@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pranshi Edu Tech – Version 20 Responsive School Suite</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--sky:#eff6ff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f5f7fb;--white:#fff;--green:#15803d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:600}
+button.secondary{background:#eaf0ff;color:#1d4ed8}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.top{background:linear-gradient(120deg,#172554,#1d4ed8);color:#fff;padding:20px max(18px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:#fff;color:#1d4ed8;display:grid;place-items:center;font-size:22px;font-weight:800}.brand h1{font-size:20px;margin:0;letter-spacing:.5px}.brand p{margin:2px 0 0;color:#dbeafe;font-size:12px}
+select{padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+main{max-width:1120px;margin:26px auto;padding:0 18px}.welcome{margin-bottom:20px}.welcome h2{margin:0 0 5px;font-size:25px}.muted{color:var(--muted)}
+.role-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:20px 0}.role{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:left;color:var(--ink);box-shadow:0 3px 12px #0f172a08}.role:hover,.role.active{border-color:#60a5fa;background:#f8fbff}.role .emoji{font-size:26px}.role strong{display:block;margin:8px 0 3px}.role small{color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 4px 16px #0f172a08}.panel h3{margin:0 0 14px}.loginrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.loginrow input{flex:1;min-width:190px;padding:11px;border:1px solid var(--line);border-radius:10px}
+.notice{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fff7ed;color:#9a3412;font-size:13px}
+.hidden{display:none!important}.dashhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat{background:#f8fafc;border:1px solid var(--line);border-radius:13px;padding:15px}.stat b{font-size:24px;display:block;color:var(--navy)}.stat span{font-size:13px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item b{display:block}.tag{display:inline-block;padding:3px 8px;border-radius:99px;background:#dcfce7;color:#166534;font-size:12px}
+.formrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.formrow input,.formrow textarea{flex:1;min-width:180px;padding:10px;border:1px solid var(--line);border-radius:9px}.formrow textarea{min-height:42px}
+footer{max-width:1120px;margin:20px auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
+
+.table-wrap{overflow-x:auto;margin-top:12px}.school-table{width:100%;border-collapse:collapse;min-width:560px}.school-table th,.school-table td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:14px}.school-table th{color:var(--muted);font-weight:700;background:#f8fafc}.status-active{color:#166534;background:#dcfce7}.status-locked{color:#991b1b;background:#fee2e2}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.form-grid input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px}.section-card{border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:14px}.section-card h3{margin:0 0 10px}.empty{text-align:center;padding:24px;color:var(--muted)}.action-btn{padding:7px 10px;font-size:12px;margin:2px}.mini-note{font-size:12px;color:var(--muted);margin-top:8px}.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tool-grid input,.tool-grid select,.tool-grid textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin:4px 0}.tool-grid textarea{min-height:70px}.edit-actions{white-space:nowrap}.ops-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ops-grid .section-card{margin-top:0}.ops-grid input,.ops-grid select,.ops-grid textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin:4px 0}@media(max-width:760px){.ops-grid{grid-template-columns:1fr}}.action-btn.danger{background:#fee2e2;color:#991b1b}.action-btn.edit{background:#eaf0ff;color:#1d4ed8}
+@media(max-width:760px){.role-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.top{padding:16px 18px}}
+@media(max-width:390px){.role-grid{grid-template-columns:1fr 1fr}.panel{padding:15px}}
+
+/* Version 10: cleaner dashboard layout */
+#dashboard > .panel{padding:24px;background:#f8faff;border-color:#e7edf7;box-shadow:0 10px 30px rgba(23,37,84,.06)}
+.dashhead{padding:4px 2px 18px;border-bottom:1px solid #e5eaf3;margin-bottom:18px}
+#dashTitle{font-size:25px;line-height:1.25;color:#172554}
+.section-card{background:#fff;border:1px solid #e5eaf3;border-radius:16px;padding:20px;margin-top:18px;box-shadow:0 4px 16px rgba(15,23,42,.035)}
+.section-card h3{font-size:17px;color:#172554;margin:0 0 15px}
+.stats{gap:14px;margin:16px 0 20px}
+.stat{background:linear-gradient(145deg,#fff,#f7faff);border:1px solid #e4ebf5;border-radius:15px;padding:17px 18px;min-height:86px;box-shadow:0 3px 12px rgba(15,23,42,.035)}
+.stat b{font-size:27px;line-height:1.2;margin-bottom:5px;color:#1e3a8a}
+.stat span{font-size:12px;font-weight:700;letter-spacing:.15px}
+.form-grid{gap:14px}
+.form-grid input,.form-grid select,.section-card input,.section-card select,.section-card textarea{border:1px solid #dbe3ef;border-radius:10px;background:#fff;padding:11px 12px;max-width:100%}
+.section-card label{display:block;color:#475569;font-size:13px;font-weight:700;margin:8px 0 4px}
+.formrow{gap:10px;margin-top:14px}
+button{transition:transform .15s ease,box-shadow .15s ease}
+button:hover{transform:translateY(-1px);box-shadow:0 5px 12px rgba(37,99,235,.16)}
+.table-wrap{border:1px solid #e8edf5;border-radius:12px}
+.school-table{min-width:520px}
+.school-table th{background:#f1f5fb;color:#475569;font-size:12px;text-transform:uppercase;letter-spacing:.35px}
+.school-table td{background:#fff}
+.empty{background:#f8fafc;border:1px dashed #d8e1ed;border-radius:12px;margin-top:10px}
+#principalTopStats .stat:nth-child(1){border-top:3px solid #2563eb}
+#principalTopStats .stat:nth-child(2){border-top:3px solid #7c3aed}
+#principalTopStats .stat:nth-child(3){border-top:3px solid #16a34a}
+#principalTopStats .stat:nth-child(4){border-top:3px solid #ea580c}
+@media(max-width:760px){
+ #dashboard > .panel{padding:15px}
+ .dashhead{align-items:flex-start}
+ .section-card{padding:15px}
+ .stats{gap:9px}
+ .stat{padding:13px;min-height:78px}
+ .stat b{font-size:23px}
+}
+
+.work-day{margin:12px 0 16px;padding:12px 14px;background:#f8faff;border:1px solid #e7edf7;border-radius:13px}.work-day h4{font-size:13px;color:#334155;margin:0 0 9px;font-weight:800}.work-day .item{margin:8px 0;background:#fff}
+
+.field-label{display:block;font-size:13px;color:var(--muted,#64748b)}.field-label input{display:block;margin-top:6px;width:100%}.school-table img{display:block}
+
+.parent-profile{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}.parent-profile p{margin:5px 0}.field-label{display:block;font-size:13px;color:var(--muted,#64748b)}.field-label input{display:block;margin-top:6px;width:100%}
+
+/* Version 19: polished visual system + mobile-first usability */
+:root{--navy:#14234b;--blue:#365cf5;--sky:#eef4ff;--ink:#18233a;--muted:#68758d;--line:#e4eaf4;--bg:#f4f7fc;--green:#168653}
+body{font-family:Inter,"Segoe UI",Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at top left,#edf3ff 0,transparent 40%),var(--bg);color:var(--ink);line-height:1.55}
+.top{background:linear-gradient(118deg,#101d43 0%,#2446a8 55%,#5278ff 100%);padding-top:20px;padding-bottom:20px;box-shadow:0 8px 24px rgba(23,37,84,.16);position:relative}
+.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#fff,#dbeafe);box-shadow:0 5px 15px #08194735;font-size:24px}
+.brand h1{font-size:21px;font-weight:850;letter-spacing:.8px}.brand p{letter-spacing:1.7px;font-weight:700;font-size:10px}
+main{max-width:1240px;margin:30px auto;padding:0 22px}.welcome{padding:8px 2px 3px}.welcome h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.7px;color:#14234b}.welcome .muted{font-size:15px}
+.role{min-height:132px;transition:transform .18s,border-color .18s,box-shadow .18s;background:linear-gradient(160deg,#fff,#fbfcff)}.role:hover,.role.active{transform:translateY(-2px);border-color:#8aa7ff;box-shadow:0 10px 24px #294caa12;background:#f8faff}.role .emoji{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#eef3ff}
+.panel{border-radius:20px;box-shadow:0 12px 34px rgba(25,45,90,.07);border-color:#e8edf6}.panel h3{font-size:19px;color:var(--navy)}
+#dashboard>.panel{border-radius:22px;background:rgba(255,255,255,.92);box-shadow:0 14px 40px rgba(25,45,90,.07)}
+.section-card{box-shadow:0 6px 20px rgba(25,45,90,.035);transition:box-shadow .2s}.section-card:hover{box-shadow:0 9px 25px rgba(25,45,90,.06)}
+button{border-radius:11px;background:linear-gradient(135deg,#365cf5,#2447d6);box-shadow:0 3px 7px rgba(37,99,235,.08)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+input,select,textarea{max-width:100%}input,textarea{color:var(--ink)}
+.tag{font-weight:800;letter-spacing:.2px}.mini-note{line-height:1.45}.notice{border:1px solid #fed7aa;border-radius:13px}
+.school-table th{white-space:nowrap}.school-table td{vertical-align:top;overflow-wrap:anywhere}.action-btn{box-shadow:none;white-space:nowrap}.action-btn.danger{background:#fff0f0;color:#b42332;border:1px solid #ffd3d7}.action-btn.edit{background:#edf2ff;color:#2447bd;border:1px solid #dce5ff}
+.notice-delete-btn{display:inline-flex;align-items:center;gap:5px;background:#fff0f0;color:#b42332;border:1px solid #ffd3d7;padding:6px 10px;border-radius:9px;font-size:12px;font-weight:750;box-shadow:none;margin-top:8px}
+.notice-delete-btn:hover{background:#ffe1e4;box-shadow:none}
+.notice-manage-hint{display:inline-flex;align-items:center;gap:6px;color:#64748b;font-size:12px;background:#f4f7fc;border-radius:8px;padding:6px 9px;margin-bottom:8px}
+footer{max-width:1240px}
+@media(max-width:760px){main{margin:18px auto;padding:0 12px}.top{padding:15px 14px}.brand h1{font-size:18px}.role-grid{gap:9px;margin:15px 0}.role{padding:13px;min-height:120px}.role strong{font-size:14px}.role small{font-size:11px}.loginrow{align-items:stretch}.loginrow input{min-width:0;width:100%;flex-basis:100%}.loginrow button{width:100%}.panel{padding:16px}.section-card{padding:13px;margin-top:13px}.form-grid,.tool-grid,.ops-grid{grid-template-columns:1fr}.school-table{min-width:540px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dashhead{gap:7px}}
+@media(max-width:420px){.role-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.role[data-role="admin"]{grid-column:span 2}.stats{gap:8px}.stat{padding:11px;min-width:0}.stat b{font-size:21px}.stat span{font-size:11px}.welcome h2{font-size:24px}.brand{gap:9px}.logo{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="logo">P</div><div><h1>PRANSHI EDU TECH</h1><p id="tagline">SMART SCHOOL MANAGEMENT</p></div></div>
+ <select id="language" aria-label="Choose language" onchange="setLanguage(this.value)">
+  <option value="en">English</option><option value="hi">हिन्दी</option><option value="pa">ਪੰਜਾਬੀ</option>
+ </select>
+</header>
+<main>
+ <section class="welcome">
+  <h2 id="welcomeTitle">One Platform for Your School</h2>
+  <div class="muted" id="welcomeSub">Choose Your Role to Open the Demo Dashboard.</div>
+ </section>
+ <section id="loginSection">
+  <div class="role-grid">
+   <button class="role active" data-role="admin" onclick="chooseRole('admin')"><span class="emoji">🛡️</span><strong id="roleAdmin">Super Admin</strong><small id="roleAdminSub">Manage Schools</small></button>
+   <button class="role" data-role="management" onclick="chooseRole('management')"><span class="emoji">🏛️</span><strong id="roleManagement">School Management</strong><small id="roleManagementSub">Committee Dashboard</small></button>
+   <button class="role" data-role="principal" onclick="chooseRole('principal')"><span class="emoji">🏫</span><strong id="rolePrincipal">Principal</strong><small id="rolePrincipalSub">School Overview</small></button>
+   <button class="role" data-role="teacher" onclick="chooseRole('teacher')"><span class="emoji">📚</span><strong id="roleTeacher">Teacher</strong><small id="roleTeacherSub">Class and Homework</small></button>
+   <button class="role" data-role="parent" onclick="chooseRole('parent')"><span class="emoji">👨‍👩‍👧</span><strong id="roleParent">Parent</strong><small id="roleParentSub">Child Updates</small></button>
+  </div>
+  <div class="panel">
+   <h3 id="loginTitle">Demo Login</h3>
+   <div class="loginrow"><input id="nameInput" placeholder="Enter Your Name (Optional)"><button onclick="login()" id="loginButton">Open Dashboard</button></div>
+   <div class="notice" id="demoNote">Phase 1 Demo: School, teacher, student, attendance, homework, notices and fee management. Demo data stays in this browser; real secure accounts and online sync are not connected.</div>
+  </div>
+ </section>
+ <section id="dashboard" class="hidden">
+  <div class="panel">
+   <div class="dashhead"><div><div class="muted" id="dashRole">Dashboard</div><h2 id="dashTitle" style="margin:2px 0">Welcome</h2></div><button class="ghost" onclick="logout()" id="logoutButton">Switch Role</button></div>
+   <div id="roleWorkspace"></div>
+  </div>
+ </section>
+</main>
+<footer id="footerText">Pranshi Edu Tech • Version 14 • LocalStorage Demo</footer>
+<script>
+const words={
+ en:{tagline:"SMART SCHOOL MANAGEMENT",welcome:"One Platform for Your School",sub:"Choose Your Role to Open the Demo Dashboard.",admin:"Super Admin",adminSub:"Manage Schools",principal:"Principal",principalSub:"School Overview",teacher:"Teacher",teacherSub:"Class and Homework",parent:"Parent",parentSub:"Child Updates",login:"Demo Login",open:"Open Dashboard",note:"Phase 1 Demo: School, teacher, student, attendance, homework, notices and fee management. Demo data stays in this browser; real secure accounts and online sync are not connected.",role:"Dashboard",welcomeName:"Welcome",switch:"Switch Role",updates:"School Updates",actions:"Quick Actions",footer:"Pranshi Edu Tech • Version 19 • Responsive School Suite",addSchool:"Add New School",schoolName:"School Name",schoolCity:"City",schoolExpiry:"Expiry Date",addButton:"Add School",schoolList:"School List",school:"School",city:"City",expiry:"Expiry Date",status:"Status",action:"Action",active:"Active",locked:"Locked",lock:"Lock",unlock:"Unlock",noSchools:"No schools added yet. Add your first school above.",sample:"Sample Dashboard",sampleInfo:"This section is a demo preview. We will build its working features one by one.",teachers:"Teacher Management",addTeacher:"Add Teacher",teacherName:"Teacher Name",subject:"Subject",className:"Class",addTeacherButton:"Save Teacher",teacherList:"Teacher List",students:"Student Management",addStudent:"Add Student",studentName:"Student Name",guardian:"Parent / Guardian Name",addStudentButton:"Save Student",studentList:"Student List",noTeachers:"No teachers added yet.",noStudents:"No students added yet.",stats:[["Schools",""],["Active Schools",""],["Locked Schools",""],["Total Students","—"]],items:["Welcome to Pranshi Edu Tech.","Add your first school using the form below.","Your school list is saved in this browser on this laptop."],buttons:["School Management","Coming Next","Coming Next"]},
+ hi:{tagline:"स्मार्ट स्कूल मैनेजमेंट",welcome:"आपके स्कूल के लिए एक ही प्लेटफॉर्म",sub:"डेमो डैशबोर्ड खोलने के लिए अपनी भूमिका चुनें।",admin:"सुपर एडमिन",adminSub:"स्कूल मैनेज करें",principal:"प्रिंसिपल",principalSub:"स्कूल की जानकारी",teacher:"शिक्षक",teacherSub:"कक्षा और होमवर्क",parent:"अभिभावक",parentSub:"बच्चे की जानकारी",login:"डेमो लॉगिन",open:"डैशबोर्ड खोलें",note:"यह शुरुआती डेमो है। इसमें अभी असली अकाउंट या ऑनलाइन डेटाबेस नहीं है। केवल नमूना जानकारी इस्तेमाल करें।",role:"डैशबोर्ड",welcomeName:"स्वागत है",switch:"भूमिका बदलें",updates:"स्कूल अपडेट",actions:"जल्दी करें",footer:"Pranshi Edu Tech • शुरुआती डेमो • डेटा इसी ब्राउज़र में रहता है।",addSchool:"नया स्कूल जोड़ें",schoolName:"स्कूल का नाम",schoolCity:"शहर",schoolExpiry:"एक्सपायरी तारीख",addButton:"स्कूल जोड़ें",schoolList:"स्कूल की सूची",school:"स्कूल",city:"शहर",expiry:"एक्सपायरी तारीख",status:"स्थिति",action:"काम",active:"चालू",locked:"लॉक",lock:"लॉक करें",unlock:"अनलॉक करें",noSchools:"अभी कोई स्कूल नहीं जोड़ा गया है। ऊपर पहला स्कूल जोड़ें।",sample:"डेमो डैशबोर्ड",sampleInfo:"यह अभी डेमो है। हम इसके काम करने वाले फीचर्स एक-एक करके बनाएँगे।",teachers:"शिक्षक प्रबंधन",addTeacher:"शिक्षक जोड़ें",teacherName:"शिक्षक का नाम",subject:"विषय",className:"कक्षा",addTeacherButton:"शिक्षक सेव करें",teacherList:"शिक्षकों की सूची",students:"विद्यार्थी प्रबंधन",addStudent:"विद्यार्थी जोड़ें",studentName:"विद्यार्थी का नाम",guardian:"माता-पिता / अभिभावक का नाम",addStudentButton:"विद्यार्थी सेव करें",studentList:"विद्यार्थियों की सूची",noTeachers:"अभी कोई शिक्षक नहीं जोड़ा गया।",noStudents:"अभी कोई विद्यार्थी नहीं जोड़ा गया।",stats:[["स्कूल",""],["चालू स्कूल",""],["लॉक स्कूल",""],["कुल विद्यार्थी","—"]],items:["Pranshi Edu Tech में आपका स्वागत है।","नीचे दिए फॉर्म से अपना पहला स्कूल जोड़ें।","आपकी स्कूल सूची इसी लैपटॉप के ब्राउज़र में सेव होगी।"],buttons:["स्कूल मैनेजमेंट","जल्द आएगा","जल्द आएगा"]},
+ pa:{tagline:"ਸਮਾਰਟ ਸਕੂਲ ਮੈਨੇਜਮੈਂਟ",welcome:"ਤੁਹਾਡੇ ਸਕੂਲ ਲਈ ਇੱਕ ਪਲੇਟਫਾਰਮ",sub:"ਡੈਮੋ ਡੈਸ਼ਬੋਰਡ ਖੋਲ੍ਹਣ ਲਈ ਆਪਣੀ ਭੂਮਿਕਾ ਚੁਣੋ।",admin:"ਸੁਪਰ ਐਡਮਿਨ",adminSub:"ਸਕੂਲ ਪ੍ਰਬੰਧਨ",principal:"ਪ੍ਰਿੰਸੀਪਲ",principalSub:"ਸਕੂਲ ਦੀ ਜਾਣਕਾਰੀ",teacher:"ਅਧਿਆਪਕ",teacherSub:"ਕਲਾਸ ਅਤੇ ਹੋਮਵਰਕ",parent:"ਮਾਪੇ",parentSub:"ਬੱਚੇ ਦੀ ਜਾਣਕਾਰੀ",login:"ਡੈਮੋ ਲੌਗਇਨ",open:"ਡੈਸ਼ਬੋਰਡ ਖੋਲ੍ਹੋ",note:"ਇਹ ਸ਼ੁਰੂਆਤੀ ਡੈਮੋ ਹੈ। ਇਸ ਵਿੱਚ ਹਾਲੇ ਅਸਲੀ ਖਾਤੇ ਜਾਂ ਆਨਲਾਈਨ ਡਾਟਾਬੇਸ ਨਹੀਂ ਹਨ। ਸਿਰਫ਼ ਨਮੂਨਾ ਜਾਣਕਾਰੀ ਵਰਤੋ।",role:"ਡੈਸ਼ਬੋਰਡ",welcomeName:"ਜੀ ਆਇਆਂ ਨੂੰ",switch:"ਭੂਮਿਕਾ ਬਦਲੋ",updates:"ਸਕੂਲ ਅੱਪਡੇਟ",actions:"ਤੁਰੰਤ ਕਾਰਵਾਈਆਂ",footer:"Pranshi Edu Tech • ਸ਼ੁਰੂਆਤੀ ਡੈਮੋ • ਡਾਟਾ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ।",addSchool:"ਨਵਾਂ ਸਕੂਲ ਜੋੜੋ",schoolName:"ਸਕੂਲ ਦਾ ਨਾਮ",schoolCity:"ਸ਼ਹਿਰ",schoolExpiry:"ਮਿਆਦ ਪੁੱਗਣ ਦੀ ਤਾਰੀਖ",addButton:"ਸਕੂਲ ਜੋੜੋ",schoolList:"ਸਕੂਲਾਂ ਦੀ ਸੂਚੀ",school:"ਸਕੂਲ",city:"ਸ਼ਹਿਰ",expiry:"ਮਿਆਦ",status:"ਸਥਿਤੀ",action:"ਕਾਰਵਾਈ",active:"ਚਾਲੂ",locked:"ਲੌਕ",lock:"ਲੌਕ ਕਰੋ",unlock:"ਅਨਲੌਕ ਕਰੋ",noSchools:"ਹਾਲੇ ਕੋਈ ਸਕੂਲ ਨਹੀਂ ਜੋੜਿਆ। ਉੱਪਰ ਪਹਿਲਾ ਸਕੂਲ ਜੋੜੋ।",sample:"ਡੈਮੋ ਡੈਸ਼ਬੋਰਡ",sampleInfo:"ਇਹ ਡੈਮੋ ਪ੍ਰੀਵਿਊ ਹੈ। ਅਸੀਂ ਇਸ ਦੇ ਫੀਚਰ ਇੱਕ-ਇੱਕ ਕਰਕੇ ਬਣਾਵਾਂਗੇ।",teachers:"ਅਧਿਆਪਕ ਪ੍ਰਬੰਧਨ",addTeacher:"ਅਧਿਆਪਕ ਜੋੜੋ",teacherName:"ਅਧਿਆਪਕ ਦਾ ਨਾਮ",subject:"ਵਿਸ਼ਾ",className:"ਕਲਾਸ",addTeacherButton:"ਅਧਿਆਪਕ ਸੇਵ ਕਰੋ",teacherList:"ਅਧਿਆਪਕਾਂ ਦੀ ਸੂਚੀ",students:"ਵਿਦਿਆਰਥੀ ਪ੍ਰਬੰਧਨ",addStudent:"ਵਿਦਿਆਰਥੀ ਜੋੜੋ",studentName:"ਵਿਦਿਆਰਥੀ ਦਾ ਨਾਮ",guardian:"ਮਾਪੇ / ਸਰਪ੍ਰਸਤ ਦਾ ਨਾਮ",addStudentButton:"ਵਿਦਿਆਰਥੀ ਸੇਵ ਕਰੋ",studentList:"ਵਿਦਿਆਰਥੀਆਂ ਦੀ ਸੂਚੀ",noTeachers:"ਹਾਲੇ ਕੋਈ ਅਧਿਆਪਕ ਨਹੀਂ ਜੋੜਿਆ।",noStudents:"ਹਾਲੇ ਕੋਈ ਵਿਦਿਆਰਥੀ ਨਹੀਂ ਜੋੜਿਆ।",stats:[["ਸਕੂਲ",""],["ਚਾਲੂ ਸਕੂਲ",""],["ਲੌਕ ਸਕੂਲ",""],["ਕੁੱਲ ਵਿਦਿਆਰਥੀ","—"]],items:["Pranshi Edu Tech ਡੈਮੋ ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ।","ਹੇਠਾਂ ਦਿੱਤੇ ਫਾਰਮ ਨਾਲ ਪਹਿਲਾ ਸਕੂਲ ਜੋੜੋ।","ਸਕੂਲਾਂ ਦੀ ਸੂਚੀ ਇਸ ਲੈਪਟਾਪ ਦੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੇਵ ਰਹੇਗੀ।"],buttons:["ਸਕੂਲ ਪ੍ਰਬੰਧਨ","ਜਲਦੀ ਆਵੇਗਾ","ਜਲਦੀ ਆਵੇਗਾ"]}
+};
+let lang="en",role="admin";
+const STORAGE_KEY="pranshi_demo_schools_v2";
+function getSchools(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}catch(e){return []}}
+function saveSchools(list){localStorage.setItem(STORAGE_KEY,JSON.stringify(list))}
+function setLanguage(v){lang=v;const t=words[lang];document.documentElement.lang=lang;const ids={tagline:"tagline",welcomeTitle:"welcome",welcomeSub:"sub",roleAdmin:"admin",roleAdminSub:"adminSub",rolePrincipal:"principal",rolePrincipalSub:"principalSub",roleTeacher:"teacher",roleTeacherSub:"teacherSub",roleParent:"parent",roleParentSub:"parentSub",loginTitle:"login",loginButton:"open",demoNote:"note",dashRole:"role",logoutButton:"switch",footerText:"footer"};for(const [id,key] of Object.entries(ids))document.getElementById(id).textContent=t[key];if(!document.getElementById("dashboard").classList.contains("hidden"))renderDashboard();}
+function chooseRole(r){role=r;document.querySelectorAll(".role").forEach(b=>b.classList.toggle("active",b.dataset.role===r));}
+function login(){const t=words[lang],name=document.getElementById("nameInput").value.trim();document.getElementById("loginSection").classList.add("hidden");document.getElementById("dashboard").classList.remove("hidden");document.getElementById("dashRole").textContent=t[role];document.getElementById("dashTitle").textContent=t.welcomeName+", "+(name||t[role])+"!";renderDashboard();window.scrollTo(0,0);}
+function renderDashboard(){
+ const t=words[lang],workspace=document.getElementById("roleWorkspace");
+ if(role==="admin"){renderAdmin();return;}
+ if(role==="principal"){renderPrincipal();return;}
+ if(role==="teacher"){renderTeacher();return;}
+ if(role==="parent"){renderParent();return;}
+ const labels=[["Child","Sample Student"],["Class","5-A"],["Attendance","Present"],["Fee Status","Demo"]];
+ workspace.innerHTML=`<div class="stats">${labels.map(s=>`<div class="stat"><b style="font-size:19px">${s[1]}</b><span>${s[0]}</span></div>`).join("")}</div><div class="section-card"><h3>${t.sample}</h3><p class="muted">${t.sampleInfo}</p><div class="item">📌 ${t.items[0]}</div><div class="item">📌 ${t.items[1]}</div><div class="item">📌 ${t.items[2]}</div></div>`;
+}
+function getRecords(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
+function saveRecords(key,data){localStorage.setItem(key,JSON.stringify(data))}
+
+function attLabel(key){
+ const labels={
+  studentSummary:{en:"Student Attendance Summary",hi:"विद्यार्थी उपस्थिति सारांश",pa:"ਵਿਦਿਆਰਥੀ ਹਾਜ਼ਰੀ ਸੰਖੇਪ"},
+  attendanceDate:{en:"Attendance Date",hi:"उपस्थिति की तारीख",pa:"ਹਾਜ਼ਰੀ ਦੀ ਤਾਰੀਖ"},
+  totalStudents:{en:"Total Students",hi:"कुल विद्यार्थी",pa:"ਕੁੱਲ ਵਿਦਿਆਰਥੀ"},
+  present:{en:"Present",hi:"उपस्थित",pa:"ਹਾਜ਼ਰ"},
+  absent:{en:"Absent",hi:"अनुपस्थित",pa:"ਗੈਰਹਾਜ਼ਰ"},
+  notMarked:{en:"Not Marked",hi:"उपस्थिति दर्ज नहीं",pa:"ਹਾਜ਼ਰੀ ਦਰਜ ਨਹੀਂ"},
+  teacherAttendance:{en:"Teacher Attendance",hi:"शिक्षक उपस्थिति",pa:"ਅਧਿਆਪਕ ਹਾਜ਼ਰੀ"},
+  teacher:{en:"Teacher",hi:"शिक्षक",pa:"ਅਧਿਆਪਕ"},
+  status:{en:"Status",hi:"स्थिति",pa:"ਸਥਿਤੀ"},
+  saveAttendance:{en:"Save Teacher Attendance",hi:"शिक्षक उपस्थिति सेव करें",pa:"ਅਧਿਆਪਕ ਹਾਜ਼ਰੀ ਸੇਵ ਕਰੋ"},
+  noTeachers:{en:"Add teachers first to mark attendance.",hi:"उपस्थिति दर्ज करने से पहले शिक्षक जोड़ें।",pa:"ਹਾਜ਼ਰੀ ਲਗਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਅਧਿਆਪਕ ਜੋੜੋ।"},
+  noAttendance:{en:"No attendance marked for this date.",hi:"इस तारीख की उपस्थिति दर्ज नहीं है।",pa:"ਇਸ ਤਾਰੀਖ ਦੀ ਹਾਜ਼ਰੀ ਦਰਜ ਨਹੀਂ ਹੈ।"},
+  saved:{en:"Teacher attendance saved.",hi:"शिक्षक उपस्थिति सेव हो गई।",pa:"ਅਧਿਆਪਕ ਹਾਜ਼ਰੀ ਸੇਵ ਹੋ ਗਈ।"}
+ };
+ return (labels[key]&&labels[key][lang])||labels[key]?.en||key;
+}
+function renderPrincipalAttendance(){
+ const students=getRecords("pranshi_demo_students"),records=getRecords("pranshi_demo_attendance");
+ const dateEl=document.getElementById("principalAttendanceDate");
+ const date=dateEl?dateEl.value:new Date().toISOString().slice(0,10);
+ const today=records.filter(x=>x.date===date);
+ const present=today.filter(x=>String(x.status).toLowerCase()==="present").length;
+ const absent=today.filter(x=>String(x.status).toLowerCase()==="absent").length;
+ const marked=present+absent,notMarked=Math.max(0,students.length-marked);
+ const topStats=document.getElementById("principalTopStats");
+ if(topStats) topStats.innerHTML=`
+  <div class="stat"><b>${students.length}</b><span>${attLabel("totalStudents")}</span></div>
+  <div class="stat"><b>${getRecords("pranshi_demo_teachers").length}</b><span>${attLabel("teacher")}</span></div>
+  <div class="stat"><b>${present}</b><span>${attLabel("present")}</span></div>
+  <div class="stat"><b>${absent}</b><span>${attLabel("absent")}</span></div>`;
+ const target=document.getElementById("principalAttendanceSummary");
+ if(target) target.innerHTML=`<div class="stats">
+  <div class="stat"><b>${students.length}</b><span>${attLabel("totalStudents")}</span></div>
+  <div class="stat"><b>${present}</b><span>${attLabel("present")}</span></div>
+  <div class="stat"><b>${absent}</b><span>${attLabel("absent")}</span></div>
+  <div class="stat"><b>${notMarked}</b><span>${attLabel("notMarked")}</span></div>
+ </div>`;
+ const teachers=getRecords("pranshi_demo_teachers");
+ const select=document.getElementById("teacherAttendanceTeacher");
+ if(select){
+  const old=select.value;
+  select.innerHTML=teachers.map((t,i)=>`<option value="${i}">${escapeHTML(t.name)}${t.subject?" – "+escapeHTML(t.subject):""}</option>`).join("")||`<option value="">${attLabel("noTeachers")}</option>`;
+  if(old && Number(old)<teachers.length)select.value=old;
+ }
+ const list=document.getElementById("teacherAttendanceRows");
+ if(list){
+  const rows=getRecords("pranshi_demo_teacher_attendance").filter(x=>x.date===date);
+  list.innerHTML=rows.length?`<div class="table-wrap"><table class="school-table"><thead><tr><th>${attLabel("teacher")}</th><th>${attLabel("status")}</th><th>${attLabel("attendanceDate")}</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${escapeHTML(x.teacher)}</td><td>${escapeHTML(x.status)}</td><td>${escapeHTML(x.date)}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">${attLabel("noAttendance")}</div>`;
+ }
+}
+function saveTeacherAttendance(){
+ const teachers=getRecords("pranshi_demo_teachers"),idx=Number(document.getElementById("teacherAttendanceTeacher")?.value);
+ const teacher=teachers[idx],date=document.getElementById("teacherAttendanceDate")?.value,status=document.getElementById("teacherAttendanceStatus")?.value;
+ if(!teacher){alert(attLabel("noTeachers"));return;}
+ if(!date||!status)return;
+ let rows=getRecords("pranshi_demo_teacher_attendance");
+ rows=rows.filter(x=>!(x.teacher===teacher.name&&x.date===date));
+ rows.push({teacher:teacher.name,date,status});
+ saveRecords("pranshi_demo_teacher_attendance",rows);
+ const listDate=document.getElementById("principalAttendanceDate");
+ if(listDate)listDate.value=date;
+ renderPrincipalAttendance();
+ alert(attLabel("saved"));
+}
+
+
+const profileWords={
+ en:{roll:"Roll Number",mobile:"Parent / Guardian Mobile",address:"Address",photo:"Student Photo (optional)",photoNote:"Photo is resized and stored only in this browser for this demo.",search:"Search students...",profile:"Student Profile",noPhoto:"No photo"},
+ hi:{roll:"रोल नंबर",mobile:"माता-पिता / अभिभावक का मोबाइल",address:"पता",photo:"विद्यार्थी की फोटो (वैकल्पिक)",photoNote:"फोटो छोटी करके केवल इसी ब्राउज़र में सेव होगी।",search:"विद्यार्थी खोजें...",profile:"विद्यार्थी प्रोफाइल",noPhoto:"फोटो नहीं"},
+ pa:{roll:"ਰੋਲ ਨੰਬਰ",mobile:"ਮਾਪੇ / ਸਰਪ੍ਰਸਤ ਦਾ ਮੋਬਾਈਲ",address:"ਪਤਾ",photo:"ਵਿਦਿਆਰਥੀ ਦੀ ਫੋਟੋ (ਵਿਕਲਪਿਕ)",photoNote:"ਫੋਟੋ ਛੋਟੀ ਕਰਕੇ ਸਿਰਫ਼ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੇਵ ਹੋਵੇਗੀ।",search:"ਵਿਦਿਆਰਥੀ ਖੋਜੋ...",profile:"ਵਿਦਿਆਰਥੀ ਪ੍ਰੋਫਾਈਲ",noPhoto:"ਫੋਟੋ ਨਹੀਂ"}
+};
+function profileText(k){return profileWords[lang][k]||profileWords.en[k]||k;}
+function readStudentPhoto(file){
+ return new Promise((resolve,reject)=>{
+  if(!file){resolve("");return;}
+  if(!file.type || !file.type.startsWith("image/")){reject(new Error("Please choose an image file."));return;}
+  const reader=new FileReader();
+  reader.onload=()=>{
+   const img=new Image();
+   img.onload=()=>{
+    const scale=Math.min(1,360/Math.max(img.width,img.height));
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL("image/jpeg",0.72));
+   };
+   img.onerror=()=>reject(new Error("Could not read this image."));
+   img.src=reader.result;
+  };
+  reader.onerror=()=>reject(new Error("Could not read this file."));
+  reader.readAsDataURL(file);
+ });
+}
+
+
+const teacherProfileWords={
+ en:{mobile:"Teacher Mobile Number",address:"Teacher Address"},
+ hi:{mobile:"शिक्षक का मोबाइल नंबर",address:"शिक्षक का पता"},
+ pa:{mobile:"ਅਧਿਆਪਕ ਦਾ ਮੋਬਾਈਲ ਨੰਬਰ",address:"ਅਧਿਆਪਕ ਦਾ ਪਤਾ"}
+};
+function teacherText(k){return teacherProfileWords[lang][k]||teacherProfileWords.en[k]||k;}
+function renderPrincipal(){
+ const t=words[lang],teachers=getRecords("pranshi_demo_teachers"),students=getRecords("pranshi_demo_students");
+ document.getElementById("roleWorkspace").innerHTML=`
+ <div class="stats" id="principalTopStats"><div class="stat"><b>${students.length}</b><span>${attLabel("totalStudents")}</span></div><div class="stat"><b>${teachers.length}</b><span>${attLabel("teacher")}</span></div><div class="stat"><b>0</b><span>${attLabel("present")}</span></div><div class="stat"><b>0</b><span>${attLabel("absent")}</span></div></div>
+ <div class="section-card"><h3>${attLabel("studentSummary")}</h3>
+  <label>${attLabel("attendanceDate")}</label><input id="principalAttendanceDate" type="date" value="${new Date().toISOString().slice(0,10)}" onchange="renderPrincipalAttendance()">
+  <div id="principalAttendanceSummary"></div>
+ </div>
+ <div class="section-card"><h3>${attLabel("teacherAttendance")}</h3>
+  <div class="form-grid"><div><label>${attLabel("teacher")}</label><select id="teacherAttendanceTeacher"></select></div><div><label>${attLabel("attendanceDate")}</label><input id="teacherAttendanceDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div><label>${attLabel("status")}</label><select id="teacherAttendanceStatus"><option value="Present">${attLabel("present")}</option><option value="Absent">${attLabel("absent")}</option></select></div></div>
+  <div class="formrow"><button onclick="saveTeacherAttendance()">${attLabel("saveAttendance")}</button></div>
+  <div id="teacherAttendanceRows"></div>
+ </div>
+ <div class="section-card"><h3>${t.addTeacher}</h3><div class="form-grid">
+  <input id="teacherNameField" placeholder="${t.teacherName}">
+  <input id="teacherSubjectField" placeholder="${t.subject}">
+  <input id="teacherClassField" placeholder="${t.className}">
+  <input id="teacherMobileField" type="tel" placeholder="${teacherText("mobile")}">
+  <input id="teacherAddressField" placeholder="${teacherText("address")}">
+ </div><div class="formrow"><button onclick="addTeacherRecord()">${t.addTeacherButton}</button></div></div>
+ <div class="section-card"><h3>${t.teacherList}</h3><div class="table-wrap" id="teacherRecords"></div></div>
+ <div class="section-card"><h3>${t.addStudent}</h3><div class="form-grid">
+  <input id="studentNameField" placeholder="${t.studentName}">
+  <input id="studentClassField" placeholder="${t.className}">
+  <input id="studentRollField" placeholder="${profileText("roll")}">
+  <input id="guardianField" placeholder="${t.guardian}">
+  <label class="field-label">${profileText("mobile")}<input id="guardianMobileField" type="tel" placeholder="${profileText("mobile")}"></label>
+  <label class="field-label">${profileText("address")}<input id="studentAddressField" placeholder="${profileText("address")}"></label>
+  <label class="field-label">${profileText("photo")} <input id="studentPhotoField" type="file" accept="image/*"></label>
+ </div><div class="formrow"><button onclick="addStudentRecord()">${t.addStudentButton}</button></div>
+ <div class="mini-note">${profileText("photoNote")}</div></div>
+ <div class="section-card"><h3>${t.studentList}</h3><div class="table-wrap" id="studentRecords"></div></div>
+ <div class="section-card"><h3>${opsText("management")}</h3>
+  <div class="ops-grid">
+   <div class="section-card"><h3>${opsText("notice")}</h3>
+   <label>${opsText("title")}</label><input id="noticeTitle" placeholder="${opsText("title")}">
+   <label>${opsText("message")}</label><textarea id="noticeMessage" placeholder="${opsText("message")}"></textarea>
+   <label>${noticeText("audience")}</label>
+   <select id="noticeAudience" onchange="updateNoticeTarget()">
+    <option value="school">${noticeText("school")}</option><option value="parents">${noticeText("parents")}</option><option value="teachers">${noticeText("teachers")}</option><option value="class">${noticeText("class")}</option><option value="student">${noticeText("student")}</option><option value="teacher">${noticeText("oneTeacher")}</option>
+   </select>
+   <div id="noticeTargetWrap" class="hidden"><label id="noticeTargetLabel">${t.className}</label><select id="noticeTarget"></select></div>
+   <div class="formrow"><button onclick="saveNotice()">${opsText("publish")}</button></div>
+  </div>
+   <div class="section-card"><h3>${opsText("fee")}</h3><label>${opsText("student")}</label><select id="feeStudent"></select><label>${opsText("totalFee")}</label><input id="studentTotalFee" type="number" min="0" placeholder="₹">
+   <label>${opsText("amount")}</label><input id="feeAmount" type="number" min="0" placeholder="₹">
+   <label>${opsText("feeStatus")}</label><select id="feeStatus"><option value="Paid">${opsText("paid")}</option><option value="Pending">${opsText("pending")}</option></select><label>${opsText("date")}</label><input id="feeDate" type="date"><div class="formrow"><button onclick="saveFee()">${opsText("save")}</button></div></div>
+  </div>
+ </div>
+ <div class="section-card"><h3>${opsText("notice")}</h3><div class="table-wrap" id="noticeRows"></div></div>
+ <div class="section-card"><h3>${opsText("fee")}</h3><div class="table-wrap" id="feeRows"></div></div>
+ <div class="mini-note">${t.note}</div>`;
+ renderPrincipalTables();renderOpsRows();renderPrincipalAttendance();
+}
+function renderPrincipalTables(){
+ const t=words[lang],teachers=getRecords("pranshi_demo_teachers"),students=getRecords("pranshi_demo_students");
+ const teacherTarget=document.getElementById("teacherRecords"),studentTarget=document.getElementById("studentRecords");
+ teacherTarget.innerHTML=teachers.length?`<table class="school-table"><thead><tr><th>${t.teacherName}</th><th>${t.subject}</th><th>${t.className}</th><th>${teacherText("mobile")}</th><th>${teacherText("address")}</th><th>${t.action}</th></tr></thead><tbody>${teachers.map((x,i)=>`<tr><td>${escapeHTML(x.name)}</td><td>${escapeHTML(x.subject||"")}</td><td>${escapeHTML(x.className||"")}</td><td>${escapeHTML(x.mobile||"—")}</td><td>${escapeHTML(x.address||"—")}</td><td><button class="action-btn edit" onclick="editPerson('teacher',${i})">${v4("edit")}</button><button class="action-btn danger" onclick="deletePerson('teacher',${i})">${v4("delete")}</button></td></tr>`).join("")}</tbody></table>`:`<div class="empty">${t.noTeachers}</div>`;
+ studentTarget.innerHTML=students.length?`<table class="school-table"><thead><tr><th>${t.studentName}</th><th>${t.className}</th><th>${t.guardian}</th></tr></thead><tbody>${students.map(x=>`<tr><td>${escapeHTML(x.name)}</td><td>${escapeHTML(x.className)}</td><td>${escapeHTML(x.guardian)}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">${t.noStudents}</div>`;
+}
+function addTeacherRecord(){
+ const name=document.getElementById("teacherNameField").value.trim(),subject=document.getElementById("teacherSubjectField").value.trim(),className=document.getElementById("teacherClassField").value.trim(),mobile=document.getElementById("teacherMobileField").value.trim(),address=document.getElementById("teacherAddressField").value.trim();
+ if(!name){alert(lang==="hi"?"कृपया शिक्षक का नाम लिखें।":lang==="pa"?"ਕਿਰਪਾ ਕਰਕੇ ਅਧਿਆਪਕ ਦਾ ਨਾਮ ਲਿਖੋ।":"Please enter the teacher name.");return;}
+ const a=getRecords("pranshi_demo_teachers");a.push({id:"tch_"+Date.now(),name,subject,className,mobile,address});saveRecords("pranshi_demo_teachers",a);renderPrincipal();
+}
+async function addStudentRecord(){
+ const name=document.getElementById("studentNameField").value.trim();
+ const className=document.getElementById("studentClassField").value.trim();
+ const guardian=document.getElementById("guardianField").value.trim();
+ const rollNumber=document.getElementById("studentRollField").value.trim();
+ const guardianMobile=document.getElementById("guardianMobileField").value.trim();
+ const address=document.getElementById("studentAddressField").value.trim();
+ if(!name){alert(lang==="hi"?"कृपया विद्यार्थी का नाम लिखें।":lang==="pa"?"ਕਿਰਪਾ ਕਰਕੇ ਵਿਦਿਆਰਥੀ ਦਾ ਨਾਮ ਲਿਖੋ।":"Please enter the student name.");return;}
+ try{
+  const photo=await readStudentPhoto(document.getElementById("studentPhotoField").files[0]);
+  const a=getRecords("pranshi_demo_students");
+  a.push({id:"stu_"+Date.now()+"_"+Math.random().toString(36).slice(2,7),name,className,guardian,rollNumber,guardianMobile,address,photo});
+  saveRecords("pranshi_demo_students",a);renderPrincipal();
+ }catch(err){alert(err.message||"Unable to save student photo.");}
+}
+
+const securityNotice={
+ en:"Security note: This is still an offline browser demo. Real passwords, protected role access and parent-only child records require server-side authentication and a secure online database; a password saved inside this HTML file would not be safe.",
+ hi:"सुरक्षा सूचना: यह अभी ऑफलाइन ब्राउज़र डेमो है। असली पासवर्ड, भूमिका के अनुसार सुरक्षित पहुँच और अभिभावक को केवल अपने बच्चे का डेटा दिखाने के लिए सर्वर-आधारित लॉगिन और सुरक्षित ऑनलाइन डेटाबेस जरूरी है। HTML फाइल में रखा पासवर्ड सुरक्षित नहीं होगा।",
+ pa:"ਸੁਰੱਖਿਆ ਨੋਟ: ਇਹ ਹਾਲੇ ਆਫਲਾਈਨ ਬ੍ਰਾਊਜ਼ਰ ਡੈਮੋ ਹੈ। ਅਸਲੀ ਪਾਸਵਰਡ, ਰੋਲ ਅਨੁਸਾਰ ਸੁਰੱਖਿਅਤ ਪਹੁੰਚ ਅਤੇ ਮਾਪਿਆਂ ਨੂੰ ਸਿਰਫ਼ ਆਪਣੇ ਬੱਚੇ ਦਾ ਡਾਟਾ ਦਿਖਾਉਣ ਲਈ ਸਰਵਰ ਲਾਗਇਨ ਅਤੇ ਸੁਰੱਖਿਅਤ ਆਨਲਾਈਨ ਡਾਟਾਬੇਸ ਲੋੜੀਂਦਾ ਹੈ। HTML ਫਾਈਲ ਵਿੱਚ ਰੱਖਿਆ ਪਾਸਵਰਡ ਸੁਰੱਖਿਅਤ ਨਹੀਂ।"
+};
+
+function renderAdmin(){
+ const t=words[lang],list=getSchools(),active=list.filter(s=>!s.locked).length,locked=list.length-active;
+ const stats=[[t.stats[0][0],list.length],[t.stats[1][0],active],[t.stats[2][0],locked],[t.stats[3][0],t.stats[3][1]]];
+ document.getElementById("roleWorkspace").innerHTML=`
+ <div class="stats">${stats.map(s=>`<div class="stat"><b>${s[1]}</b><span>${s[0]}</span></div>`).join("")}</div>
+ <div class="section-card"><h3>${t.addSchool}</h3>
+ <div class="form-grid"><input id="newSchoolName" placeholder="${t.schoolName}"><input id="newSchoolCity" placeholder="${t.schoolCity}"><input id="newSchoolExpiry" type="date" aria-label="${t.schoolExpiry}"></div>
+ <div class="formrow"><button onclick="addSchool()">${t.addButton}</button></div>
+ <div class="mini-note">${t.note}</div><div class="mini-note">${securityNotice[lang]}</div></div>
+ <div class="section-card"><h3>${t.schoolList}</h3><div class="table-wrap" id="schoolTable"></div></div>`;
+ renderSchoolTable();
+}
+function renderSchoolTable(){
+ const t=words[lang],list=getSchools(),target=document.getElementById("schoolTable");
+ if(!list.length){target.innerHTML=`<div class="empty">${t.noSchools}</div>`;return;}
+ target.innerHTML=`<table class="school-table"><thead><tr><th>${t.school}</th><th>${t.city}</th><th>${t.expiry}</th><th>${t.status}</th><th>${t.action}</th></tr></thead><tbody>${list.map(s=>`<tr><td><b>${escapeHTML(s.name)}</b></td><td>${escapeHTML(s.city)}</td><td>${s.expiry||"—"}</td><td><span class="tag ${s.locked?"status-locked":"status-active"}">${s.locked?t.locked:t.active}</span></td><td><button class="action-btn ${s.locked?"secondary":"ghost"}" onclick="toggleSchool('${s.id}')">${s.locked?t.unlock:t.lock}</button></td></tr>`).join("")}</tbody></table>`;
+}
+function addSchool(){
+ const name=document.getElementById("newSchoolName").value.trim(),city=document.getElementById("newSchoolCity").value.trim(),expiry=document.getElementById("newSchoolExpiry").value;
+ if(!name){alert(lang==="hi"?"कृपया स्कूल का नाम लिखें।":lang==="pa"?"ਕਿਰਪਾ ਕਰਕੇ ਸਕੂਲ ਦਾ ਨਾਮ ਲਿਖੋ।":"Please enter the school name.");return;}
+ const list=getSchools();if(list.some(s=>String(s.name||"").trim().toLowerCase()===name.toLowerCase())){alert("A school with this name already exists. Please check the name or edit the existing school.");return;}list.push({id:String(Date.now()),name,city,expiry,locked:false});saveSchools(list);renderAdmin();
+}
+function toggleSchool(id){const list=getSchools().map(s=>s.id===id?{...s,locked:!s.locked}:s);saveSchools(list);renderAdmin();}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function logout(){document.getElementById("dashboard").classList.add("hidden");document.getElementById("loginSection").classList.remove("hidden");window.scrollTo(0,0);}
+
+// Version 4: role-based editing and Teacher attendance/homework tools.
+const v4labels={
+ en:{edit:"Edit",delete:"Delete",save:"Update",attendanceTitle:"Daily Attendance",homeworkTitle:"Homework & Classwork",date:"Date",student:"Student",attendance:"Attendance",present:"Present",absent:"Absent",description:"Description",dueDate:"Due Date",markAttendance:"Save Attendance",addHomework:"Save Work",workType:"Work Type",homework:"Homework",classwork:"Class Work",assignedDate:"Assigned Date",noAttendance:"No attendance saved yet.",noHomework:"No homework added yet."},
+ hi:{edit:"एडिट",delete:"हटाएँ",save:"अपडेट करें",attendanceTitle:"दैनिक उपस्थिति",homeworkTitle:"होमवर्क और क्लासवर्क",date:"तारीख",student:"विद्यार्थी",attendance:"उपस्थिति",present:"उपस्थित",absent:"अनुपस्थित",description:"विवरण",dueDate:"जमा करने की तारीख",markAttendance:"उपस्थिति सेव करें",addHomework:"काम सेव करें",workType:"काम का प्रकार",homework:"होमवर्क",classwork:"क्लास वर्क",assignedDate:"दिए जाने की तारीख",noAttendance:"अभी उपस्थिति सेव नहीं हुई है।",noHomework:"अभी होमवर्क नहीं जोड़ा गया है।"},
+ pa:{edit:"ਸੋਧੋ",delete:"ਮਿਟਾਓ",save:"ਅੱਪਡੇਟ ਕਰੋ",attendanceTitle:"ਰੋਜ਼ਾਨਾ ਹਾਜ਼ਰੀ",homeworkTitle:"ਹੋਮਵਰਕ ਅਤੇ ਕਲਾਸਵਰਕ",date:"ਤਾਰੀਖ",student:"ਵਿਦਿਆਰਥੀ",attendance:"ਹਾਜ਼ਰੀ",present:"ਹਾਜ਼ਰ",absent:"ਗੈਰਹਾਜ਼ਰ",description:"ਵੇਰਵਾ",dueDate:"ਜਮ੍ਹਾਂ ਕਰਨ ਦੀ ਤਾਰੀਖ",markAttendance:"ਹਾਜ਼ਰੀ ਸੇਵ ਕਰੋ",addHomework:"ਕੰਮ ਸੇਵ ਕਰੋ",workType:"ਕੰਮ ਦੀ ਕਿਸਮ",homework:"ਹੋਮਵਰਕ",classwork:"ਕਲਾਸ ਵਰਕ",assignedDate:"ਦਿੱਤੇ ਜਾਣ ਦੀ ਤਾਰੀਖ",noAttendance:"ਹਾਲੇ ਹਾਜ਼ਰੀ ਸੇਵ ਨਹੀਂ ਹੋਈ।",noHomework:"ਹਾਲੇ ਹੋਮਵਰਕ ਨਹੀਂ ਜੋੜਿਆ ਗਿਆ।"},
+ parentTitle:{en:"Child Updates",hi:"बच्चे की जानकारी",pa:"ਬੱਚੇ ਦੀ ਜਾਣਕਾਰੀ"}, childLabel:{en:"Select Child",hi:"बच्चा चुनें",pa:"ਬੱਚਾ ਚੁਣੋ"}, noChild:{en:"No student has been added yet.",hi:"अभी कोई विद्यार्थी नहीं जोड़ा गया है।",pa:"ਹਾਲੇ ਕੋਈ ਵਿਦਿਆਰਥੀ ਨਹੀਂ ਜੋੜਿਆ ਗਿਆ।"}, feeLabel:{en:"Fee Status",hi:"फीस की स्थिति",pa:"ਫੀਸ ਦੀ ਸਥਿਤੀ"}, noFee:{en:"Not connected",hi:"अभी उपलब्ध नहीं",pa:"ਹਾਲੇ ਉਪਲਬਧ ਨਹੀਂ"}
+};
+function v4(k){return v4labels[lang][k]||v4labels.en[k]||k;}
+
+const homeworkWords={
+ en:{targetType:"Assign work to",wholeClass:"Entire Class",singleStudent:"One Student",classAuto:"Class is filled automatically from the selected student."},
+ hi:{targetType:"काम किसे देना है",wholeClass:"पूरी कक्षा",singleStudent:"एक विद्यार्थी",classAuto:"चुने गए विद्यार्थी की कक्षा अपने आप भर जाएगी।"},
+ pa:{targetType:"ਕੰਮ ਕਿਸ ਨੂੰ ਦੇਣਾ ਹੈ",wholeClass:"ਪੂਰੀ ਕਲਾਸ",singleStudent:"ਇੱਕ ਵਿਦਿਆਰਥੀ",classAuto:"ਚੁਣੇ ਵਿਦਿਆਰਥੀ ਦੀ ਕਲਾਸ ਆਪਣੇ ਆਪ ਆ ਜਾਵੇਗੀ।"}
+};
+function homeworkText(k){return homeworkWords[lang][k]||homeworkWords.en[k]||k;}
+function updateHomeworkTarget(){
+ const type=document.getElementById("homeworkTargetType")?.value, cw=document.getElementById("homeworkClassWrap"),sw=document.getElementById("homeworkStudentWrap");
+ if(!cw||!sw)return;
+ cw.classList.toggle("hidden",type==="student");sw.classList.toggle("hidden",type!=="student");
+ if(type==="student")syncHomeworkStudentClass();
+}
+function syncHomeworkStudentClass(){
+ const idx=Number(document.getElementById("homeworkStudent")?.value||0),student=getRecords("pranshi_demo_students")[idx];
+ const cls=document.getElementById("homeworkClass");if(cls&&student)cls.value=student.className||"";
+}
+function renderTeacher(){
+ const t=words[lang],students=getRecords("pranshi_demo_students"),attendance=getRecords("pranshi_demo_attendance"),homework=getRecords("pranshi_demo_homework");
+ const options=students.map((s,i)=>`<option value="${i}">${escapeHTML(s.name)} (${escapeHTML(s.className||"—")})</option>`).join("");
+ document.getElementById("roleWorkspace").innerHTML=`
+ <div class="stats"><div class="stat"><b>${students.length}</b><span>${t.stats[3][0]}</span></div><div class="stat"><b>${attendance.length}</b><span>${v4("attendanceTitle")}</span></div><div class="stat"><b>${homework.length}</b><span>${v4("homeworkTitle")}</span></div><div class="stat"><b>3</b><span>${t.className}</span></div></div>
+ <div class="tool-grid">
+  <div class="section-card"><h3>${v4("attendanceTitle")}</h3><label>${v4("date")}</label><input id="attendanceDate" type="date" value="${new Date().toISOString().slice(0,10)}"><label>${v4("student")}</label><select id="attendanceStudent">${options}</select><label>${v4("attendance")}</label><select id="attendanceStatus"><option value="Present">${v4("present")}</option><option value="Absent">${v4("absent")}</option></select><div class="formrow"><button onclick="saveAttendance()">${v4("markAttendance")}</button></div></div>
+  <div class="section-card"><h3>${v4("homeworkTitle")}</h3><label>${v4("workType")}</label><select id="homeworkType"><option value="Homework">${v4("homework")}</option><option value="Class Work">${v4("classwork")}</option></select><label>${homeworkText("targetType")}</label><select id="homeworkTargetType" onchange="updateHomeworkTarget()"><option value="class">${homeworkText("wholeClass")}</option><option value="student">${homeworkText("singleStudent")}</option></select>
+  <div id="homeworkClassWrap"><label>${t.className}</label><select id="homeworkClass">${[...new Set(students.map(s=>s.className).filter(Boolean))].map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("")}</select></div>
+  <div id="homeworkStudentWrap" class="hidden"><label>${v4("student")}</label><select id="homeworkStudent" onchange="syncHomeworkStudentClass()">${options}</select></div>
+  <label>${v4("description")}</label><textarea id="homeworkDescription" placeholder="${v4("description")}"></textarea><label>${v4("assignedDate")}</label><input id="homeworkDate" type="date" value="${new Date().getFullYear()}-${String(new Date().getMonth()+1).padStart(2,"0")}-${String(new Date().getDate()).padStart(2,"0")}"><label>${v4("dueDate")}</label><input id="homeworkDue" type="date"><div class="formrow"><button onclick="saveHomework()">${v4("addHomework")}</button></div></div>
+ </div>
+ <div class="section-card"><h3>${v4("attendanceTitle")}</h3><div id="attendanceRows"></div></div>
+ <div class="section-card"><h3>${v4("homeworkTitle")}</h3><div id="homeworkRows"></div></div>
+ <div class="section-card"><h3>${opsText("notice")}</h3><div id="teacherNoticeRows"></div></div>
+ <p class="mini-note">${t.note}</p>`;
+ renderTeacherRows();
+}
+function renderParent(){
+ const t=words[lang],students=getRecords("pranshi_demo_students"),a=getRecords("pranshi_demo_attendance"),h=getRecords("pranshi_demo_homework");
+ const p=(k)=>v4labels[k][lang]||v4labels[k].en;
+ if(!students.length){document.getElementById("roleWorkspace").innerHTML=`<div class="section-card"><h3>${p("parentTitle")}</h3><p>${p("noChild")}</p></div>`;return;}
+ document.getElementById("roleWorkspace").innerHTML=`<div class="section-card"><h3>${p("parentTitle")}</h3><label>${p("childLabel")}</label><select id="parentChild" onchange="renderParentDetails()">${students.map((x,i)=>`<option value="${i}">${escapeHTML(x.name)} (${escapeHTML(x.className||"—")})</option>`).join("")}</select></div><div id="parentDetails"></div><p class="mini-note">${t.note}</p>`;
+ renderParentDetails();
+}
+function renderParentDetails(){
+ const students=getRecords("pranshi_demo_students"),idx=Number(document.getElementById("parentChild")?.value||0),child=students[idx];if(!child)return;
+ const a=getRecords("pranshi_demo_attendance").filter(x=>x.student===child.name),h=getRecords("pranshi_demo_homework").filter(x=>(x.targetType==="student"?x.studentName===child.name:x.className===child.className)),fees=getRecords("pranshi_demo_fees").filter(x=>x.student===child.name),notices=getRecords("pranshi_demo_notices").filter(x=>noticeVisibleToParent(x,child)),p=(k)=>v4labels[k][lang]||v4labels[k].en;
+ const attendance=a.length?a.slice().reverse().map(x=>`<tr><td>${escapeHTML(x.date)}</td><td>${escapeHTML(x.status)}</td></tr>`).join(""):`<tr><td colspan="2">${v4("noAttendance")}</td></tr>`;
+ const workSorted=h.slice().sort((x,y)=>(y.date||"0000-00-00").localeCompare(x.date||"0000-00-00"));
+ const workGroups=[...new Set(workSorted.map(x=>x.date||"Older record"))];
+ const homework=workGroups.length?workGroups.map(day=>`<div class="work-day"><h4>${escapeHTML(day==="Older record"?"Older record":day)}</h4>${workSorted.filter(x=>(x.date||"Older record")===day).map(x=>`<div class="item"><b>${escapeHTML(x.type||"Homework")}</b><span>${escapeHTML(x.description)}</span><div class="mini-note">${v4("dueDate")}: ${escapeHTML(x.due||"—")}</div></div>`).join("")}</div>`).join(""):`<div class="empty">${v4("noHomework")}</div>`;
+ const feeSummary=calculateStudentFee(child.name),feeRows=fees.length?fees.slice().reverse().map(x=>`<tr><td>${escapeHTML(x.date||"—")}</td><td>₹${Number(x.amount||0).toLocaleString("en-IN")}</td><td>${escapeHTML(x.status)}</td></tr>`).join(""):`<tr><td colspan="3">${opsText("noRecords")}</td></tr>`;
+ const noticeRows=notices.length?notices.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(x=>`<div class="item"><b>${escapeHTML(x.title)}</b><span>${escapeHTML(x.message)}</span><div class="mini-note">${escapeHTML(x.date||"")}</div></div>`).join(""):`<div class="empty">${opsText("noRecords")}</div>`;
+ const latestFee=feeSummary.balance>0?("₹"+feeSummary.balance.toLocaleString("en-IN")):opsText("clear");
+ document.getElementById("parentDetails").innerHTML=`<div class="section-card"><h3>${profileText("profile")}</h3><div class="parent-profile">
+ ${child.photo?`<img src="${child.photo}" alt="Student photo" style="width:88px;height:88px;object-fit:cover;border-radius:16px">`:""}
+ <div><p><b>${escapeHTML(child.name)}</b></p><p>${words[lang].className}: ${escapeHTML(child.className||"—")}</p><p>${profileText("roll")}: ${escapeHTML(child.rollNumber||"—")}</p><p>${words[lang].guardian}: ${escapeHTML(child.guardian||"—")}</p><p>${profileText("mobile")}: ${escapeHTML(child.guardianMobile||"—")}</p><p>${profileText("address")}: ${escapeHTML(child.address||"—")}</p></div></div></div>
+ <div class="stats"><div class="stat"><b>${escapeHTML(child.name)}</b><span>${v4("student")}</span></div><div class="stat"><b>${escapeHTML(child.className||"—")}</b><span>${words[lang].className}</span></div><div class="stat"><b>${escapeHTML(latestFee)}</b><span>${opsText("feeStatus")}</span></div></div>
+ <div class="section-card"><h3>${opsText("notice")}</h3>${noticeRows}</div>
+ <div class="section-card"><h3>${opsText("fee")}</h3>
+ <div class="stats"><div class="stat"><b>₹${feeSummary.total.toLocaleString("en-IN")}</b><span>${opsText("totalFee")}</span></div><div class="stat"><b>₹${feeSummary.paid.toLocaleString("en-IN")}</b><span>${opsText("collected")}</span></div><div class="stat"><b>₹${feeSummary.balance.toLocaleString("en-IN")}</b><span>${opsText("balance")}</span></div></div>
+ <div class="table-wrap"><table class="school-table"><thead><tr><th>${opsText("date")}</th><th>${opsText("amount")}</th><th>${opsText("feeStatus")}</th></tr></thead><tbody>${feeRows}</tbody></table></div></div>
+ <div class="section-card"><h3>${v4("attendanceTitle")}</h3><div class="table-wrap"><table class="school-table"><thead><tr><th>${v4("date")}</th><th>${v4("attendance")}</th></tr></thead><tbody>${attendance}</tbody></table></div></div>
+ <div class="section-card"><h3>${v4("homeworkTitle")}</h3>${homework}</div>`;
+}
+function saveAttendance(){
+ const students=getRecords("pranshi_demo_students"),student=students[Number(document.getElementById("attendanceStudent").value)];
+ if(!student){alert(lang==="hi"?"पहले Principal Dashboard में विद्यार्थी जोड़ें।":lang==="pa"?"ਪਹਿਲਾਂ ਪ੍ਰਿੰਸੀਪਲ ਡੈਸ਼ਬੋਰਡ ਵਿੱਚ ਵਿਦਿਆਰਥੀ ਜੋੜੋ।":"Add students from the Principal Dashboard first.");return;}
+ const date=document.getElementById("attendanceDate").value,status=document.getElementById("attendanceStatus").value;
+ if(!date)return;let rows=getRecords("pranshi_demo_attendance");rows=rows.filter(x=>!(x.student===student.name&&x.date===date));rows.push({student:student.name,className:student.className,date,status});saveRecords("pranshi_demo_attendance",rows);renderTeacher();
+}
+function saveHomework(){
+ const targetType=document.getElementById("homeworkTargetType").value,studentIndex=Number(document.getElementById("homeworkStudent")?.value||0),student=getRecords("pranshi_demo_students")[studentIndex],className=targetType==="student"?(student?.className||""):document.getElementById("homeworkClass").value,studentName=targetType==="student"?(student?.name||""):"",description=document.getElementById("homeworkDescription").value.trim(),due=document.getElementById("homeworkDue").value,date=document.getElementById("homeworkDate").value,type=document.getElementById("homeworkType").value;
+ if(!description){alert(lang==="hi"?"काम का विवरण लिखें।":lang==="pa"?"ਕੰਮ ਦਾ ਵੇਰਵਾ ਲਿਖੋ।":"Enter the work details.");return;}
+ if(!date){alert(lang==="hi"?"तारीख चुनें।":lang==="pa"?"ਤਾਰੀਖ ਚੁਣੋ।":"Choose the assigned date.");return;}
+ if(targetType==="student"&&!student){alert(v4("student"));return;}
+ const rows=getRecords("pranshi_demo_homework");rows.unshift({targetType,className,studentName,description,due,date,type});saveRecords("pranshi_demo_homework",rows);renderTeacher();
+}
+function renderTeacherRows(){
+ const a=getRecords("pranshi_demo_attendance"),h=getRecords("pranshi_demo_homework");
+ const teacherList=getRecords("pranshi_demo_teachers"),teacher=teacherList.find(x=>x.name===document.getElementById("nameInput")?.value.trim())||teacherList[0];
+ const noticeList=getRecords("pranshi_demo_notices").filter(n=>noticeVisibleToTeacher(n,teacher));
+ const noticeTarget=document.getElementById("teacherNoticeRows");
+ if(noticeTarget)noticeTarget.innerHTML=noticeList.length?noticeList.slice().reverse().map(n=>`<div class="item"><b>${escapeHTML(n.title)}</b><span>${escapeHTML(n.message)}</span><div class="mini-note">${escapeHTML(n.date||"")}</div></div>`).join(""):`<div class="empty">${opsText("noRecords")}</div>`;
+ document.getElementById("attendanceRows").innerHTML=a.length?`<table class="school-table"><thead><tr><th>${v4("student")}</th><th>${words[lang].className}</th><th>${v4("date")}</th><th>${v4("attendance")}</th><th>${words[lang].action}</th></tr></thead><tbody>${a.map((x,i)=>`<tr><td>${escapeHTML(x.student)}</td><td>${escapeHTML(x.className)}</td><td>${escapeHTML(x.date)}</td><td>${escapeHTML(x.status)}</td><td><button class="action-btn edit" onclick="editAttendance(${i})">${v4("edit")}</button><button class="action-btn danger" onclick="deleteTeacherRow('attendance',${i})">${v4("delete")}</button></td></tr>`).join("")}</tbody></table>`:`<div class="empty">${v4("noAttendance")}</div>`;
+ document.getElementById("homeworkRows").innerHTML=h.length?`<table class="school-table"><thead><tr><th>${v4("assignedDate")}</th><th>${v4("workType")}</th><th>${words[lang].className}</th><th>${v4("description")}</th><th>${v4("dueDate")}</th><th>${words[lang].action}</th></tr></thead><tbody>${h.map((x,i)=>({x,i})).sort((a,b)=>(b.x.date||"").localeCompare(a.x.date||"")).map(({x,i})=>`<tr><td>${escapeHTML(x.date||"—")}</td><td>${escapeHTML(x.type||"Homework")}</td><td>${escapeHTML(x.targetType==="student"?(x.studentName||x.className):x.className)}</td><td>${escapeHTML(x.description)}</td><td>${escapeHTML(x.due||"—")}</td><td><button class="action-btn edit" onclick="editHomework(${i})">${v4("edit")}</button><button class="action-btn danger" onclick="deleteTeacherRow('homework',${i})">${v4("delete")}</button></td></tr>`).join("")}</tbody></table>`:`<div class="empty">${v4("noHomework")}</div>`;
+}
+function editAttendance(i){const rows=getRecords("pranshi_demo_attendance"),r=rows[i];if(!r)return;const value=prompt(v4("attendance")+" (Present / Absent)",r.status);if(value===null)return;r.status=value;saveRecords("pranshi_demo_attendance",rows);renderTeacher();}
+function editHomework(i){const rows=getRecords("pranshi_demo_homework"),r=rows[i];if(!r)return;const desc=prompt(v4("description"),r.description),cls=desc===null?null:prompt(words[lang].className,r.className),due=cls===null?null:prompt(v4("dueDate"),r.due||""),date=due===null?null:prompt(v4("assignedDate"),r.date||""),type=date===null?null:prompt(v4("workType")+" (Homework / Class Work)",r.type||"Homework");if(desc===null||cls===null||due===null||date===null||type===null)return;r.description=desc;r.className=cls;r.due=due;r.date=date;r.type=type;saveRecords("pranshi_demo_homework",rows);renderTeacher();}
+function deleteTeacherRow(kind,i){if(!confirm(v4("delete")+"?"))return;const key=kind==="attendance"?"pranshi_demo_attendance":"pranshi_demo_homework",rows=getRecords(key);rows.splice(i,1);saveRecords(key,rows);renderTeacher();}
+
+// Principal can edit or remove teacher/student records.
+function renderPrincipalTables(){
+ const t=words[lang],teachers=getRecords("pranshi_demo_teachers"),students=getRecords("pranshi_demo_students");
+ students.forEach((s,i)=>{if(!s.id)s.id="legacy_"+i+"_"+Date.now();});saveRecords("pranshi_demo_students",students);
+ const teacherTarget=document.getElementById("teacherRecords"),studentTarget=document.getElementById("studentRecords");
+ if(teacherTarget) teacherTarget.innerHTML=teachers.length?`<table class="school-table"><thead><tr><th>${t.teacherName}</th><th>${t.subject}</th><th>${t.className}</th></tr></thead><tbody>${teachers.map(x=>`<tr><td>${escapeHTML(x.name)}</td><td>${escapeHTML(x.subject)}</td><td>${escapeHTML(x.className)}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">${t.noTeachers}</div>`;
+ if(!studentTarget)return;
+ studentTarget.innerHTML=`<input id="studentSearchField" placeholder="${profileText("search")}" oninput="filterStudentProfiles(this.value)" style="margin-bottom:12px;width:100%"><div id="studentProfileTable">${students.length?studentProfileTable(students):`<div class="empty">${t.noStudents}</div>`}</div>`;
+}
+function studentProfileTable(students){
+ const t=words[lang];
+ return `<table class="school-table"><thead><tr><th>${profileText("profile")}</th><th>${t.studentName}</th><th>${t.className}</th><th>${profileText("roll")}</th><th>${t.guardian}</th><th>${profileText("mobile")}</th><th>${profileText("address")}</th><th>${t.action}</th></tr></thead><tbody>${students.map((x)=>{const i=getRecords("pranshi_demo_students").findIndex(s=>s.id&&s.id===x.id);const idx=i>=0?i:getRecords("pranshi_demo_students").indexOf(x);return `<tr><td>${x.photo?`<img src="${x.photo}" alt="Student" style="width:46px;height:46px;object-fit:cover;border-radius:50%">`:"—"}</td><td>${escapeHTML(x.name)}</td><td>${escapeHTML(x.className||"")}</td><td>${escapeHTML(x.rollNumber||"—")}</td><td>${escapeHTML(x.guardian||"—")}</td><td>${escapeHTML(x.guardianMobile||"—")}</td><td>${escapeHTML(x.address||"—")}</td><td><button class="action-btn edit" onclick="editPerson('student',${idx})">${v4("edit")}</button><button class="action-btn danger" onclick="deletePerson('student',${idx})">${v4("delete")}</button></td></tr>`;}).join("")}</tbody></table>`;
+}
+function filterStudentProfiles(query){
+ const table=document.getElementById("studentProfileTable");if(!table)return;
+ const q=(query||"").toLowerCase(),all=getRecords("pranshi_demo_students");
+ const filtered=all.filter(x=>[x.name,x.className,x.rollNumber,x.guardian,x.guardianMobile,x.address].join(" ").toLowerCase().includes(q));
+ table.innerHTML=filtered.length?studentProfileTable(filtered):`<div class="empty">${words[lang].noStudents}</div>`;
+}
+function editPerson(kind,i){
+ const key=kind==="teacher"?"pranshi_demo_teachers":"pranshi_demo_students",rows=getRecords(key),r=rows[i];if(!r)return;
+ const name=prompt(kind==="teacher"?words[lang].teacherName:words[lang].studentName,r.name);if(name===null||!name.trim())return;
+ if(kind==="teacher"){const subject=prompt(words[lang].subject,r.subject||"");if(subject===null)return;const cls=prompt(words[lang].className,r.className||"");if(cls===null)return;const mobile=prompt(teacherText("mobile"),r.mobile||"");if(mobile===null)return;const address=prompt(teacherText("address"),r.address||"");if(address===null)return;openTeacherPhotoEditor(i,{...r,name:name.trim(),subject,className:cls,mobile,address});return;}
+ else{
+  const cls=prompt(words[lang].className,r.className||"");if(cls===null)return;
+  const roll=prompt(profileText("roll"),r.rollNumber||"");if(roll===null)return;
+  const guardian=prompt(words[lang].guardian,r.guardian||"");if(guardian===null)return;
+  const mobile=prompt(profileText("mobile"),r.guardianMobile||"");if(mobile===null)return;
+  const address=prompt(profileText("address"),r.address||"");if(address===null)return;
+  rows[i]={...r,name:name.trim(),className:cls,rollNumber:roll,guardian,guardianMobile:mobile,address};
+ }
+ saveRecords(key,rows);renderPrincipal();
+}
+// Version 20: allow replacing a teacher photo while editing teacher details.
+function openTeacherPhotoEditor(index,updated){
+ const existing=document.getElementById('teacherPhotoEditDialog');if(existing)existing.remove();
+ const dialog=document.createElement('div');dialog.id='teacherPhotoEditDialog';
+ dialog.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.58);z-index:9999;display:grid;place-items:center;padding:18px';
+ const heading=lang==='hi'?'शिक्षक की फोटो अपडेट करें':lang==='pa'?'ਅਧਿਆਪਕ ਦੀ ਫੋਟੋ ਅੱਪਡੇਟ ਕਰੋ':'Update Teacher Photo';
+ const keep=lang==='hi'?'मौजूदा फोटो रखने के लिए फाइल न चुनें।':lang==='pa'?'ਮੌਜੂਦਾ ਫੋਟੋ ਰੱਖਣ ਲਈ ਕੋਈ ਫਾਈਲ ਨਾ ਚੁਣੋ।':'Leave the file empty to keep the current photo.';
+ const save=lang==='hi'?'सेव करें':lang==='pa'?'ਸੇਵ ਕਰੋ':'Save Changes';
+ const cancel=lang==='hi'?'रद्द करें':lang==='pa'?'ਰੱਦ ਕਰੋ':'Cancel';
+ dialog.innerHTML=`<div style="background:#fff;border-radius:18px;padding:22px;width:min(100%,440px);box-shadow:0 20px 60px #0003"><h3 style="margin:0 0 8px;color:#14234b">${heading}</h3><p style="font-size:13px;color:#68758d;margin:0 0 14px">${keep}</p><label class="field-label">Teacher Photo <input id="teacherPhotoEditField" type="file" accept="image/*"></label><div id="teacherPhotoEditPreview" style="margin:12px 0"></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button type="button" class="ghost" id="teacherPhotoEditCancel">${cancel}</button><button type="button" id="teacherPhotoEditSave">${save}</button></div></div>`;
+ document.body.appendChild(dialog);
+ const input=dialog.querySelector('#teacherPhotoEditField'),preview=dialog.querySelector('#teacherPhotoEditPreview');
+ if(updated.photo)preview.innerHTML=`<img src="${updated.photo}" alt="Current teacher photo" style="width:64px;height:64px;object-fit:cover;border-radius:50%">`;
+ input.addEventListener('change',()=>{const f=input.files&&input.files[0];if(!f){preview.innerHTML='';return;}if(!f.type.startsWith('image/')){alert('Please select an image file.');input.value='';return;}const url=URL.createObjectURL(f);preview.innerHTML=`<img src="${url}" alt="New teacher photo preview" style="width:64px;height:64px;object-fit:cover;border-radius:50%">`;});
+ dialog.querySelector('#teacherPhotoEditCancel').onclick=()=>dialog.remove();
+ dialog.querySelector('#teacherPhotoEditSave').onclick=async()=>{try{const f=input.files&&input.files[0];if(f)updated.photo=await readStudentPhoto(f);const rows=getRecords('pranshi_demo_teachers');if(!rows[index]){dialog.remove();return;}rows[index]={...rows[index],...updated};saveRecords('pranshi_demo_teachers',rows);dialog.remove();renderPrincipal();}catch(e){alert(e.message||'Could not update teacher photo.');}};
+}
+
+function deletePerson(kind,i){if(!confirm(v4("delete")+"?"))return;const key=kind==="teacher"?"pranshi_demo_teachers":"pranshi_demo_students",rows=getRecords(key);rows.splice(i,1);saveRecords(key,rows);renderPrincipal();}
+
+// Super Admin can edit school details as well as lock/unlock.
+function renderSchoolTable(){
+ const t=words[lang],list=getSchools(),target=document.getElementById("schoolTable");
+ if(!list.length){target.innerHTML=`<div class="empty">${t.noSchools}</div>`;return;}
+ target.innerHTML=`<table class="school-table"><thead><tr><th>${t.school}</th><th>${t.city}</th><th>${t.expiry}</th><th>${t.status}</th><th>${t.action}</th></tr></thead><tbody>${list.map(s=>`<tr><td><b>${escapeHTML(s.name)}</b></td><td>${escapeHTML(s.city)}</td><td>${s.expiry||"—"}</td><td><span class="tag ${s.locked?"status-locked":"status-active"}">${s.locked?t.locked:t.active}</span></td><td><button class="action-btn edit" onclick="editSchoolRecord('${s.id}')">${v4("edit")}</button><button class="action-btn danger" onclick="deleteSchoolRecord('${s.id}')">${v4("delete")}</button><button class="action-btn ${s.locked?"secondary":"ghost"}" onclick="toggleSchool('${s.id}')">${s.locked?t.unlock:t.lock}</button></td></tr>`).join("")}</tbody></table>`;
+}
+function editSchoolRecord(id){if(!v17User||v17User.role!=="admin"){alert("Only Super Admin can edit schools.");return;}const list=getSchools(),i=list.findIndex(s=>s.id===id);if(i<0)return;const t=words[lang],name=prompt(t.schoolName,list[i].name);if(name===null||!name.trim())return;if(list.some((s,j)=>j!==i&&String(s.name||"").trim().toLowerCase()===name.trim().toLowerCase())){alert("Another school already uses this name.");return;}const city=prompt(t.schoolCity,list[i].city||"");if(city===null)return;const expiry=prompt(t.schoolExpiry,list[i].expiry||"");if(expiry===null)return;list[i]={...list[i],name:name.trim(),city:city.trim(),expiry:expiry.trim()};saveSchools(list);renderAdmin();}
+function deleteSchoolRecord(id){if(!v17User||v17User.role!=="admin"){alert("Only Super Admin can delete schools.");return;}const list=getSchools(),school=list.find(s=>String(s.id)===String(id));if(!school)return;if(!confirm('Delete school "'+school.name+'"? Accounts assigned to it will be disabled. Its old browser data is not automatically erased. This cannot be undone from this screen.'))return;saveSchools(list.filter(s=>String(s.id)!==String(id)));const accounts=v17GetAccounts();accounts.forEach(a=>{if(String(a.schoolId)===String(id))a.enabled=false;});v17SaveAccounts(accounts);renderAdmin();}
+
+
+// Version 6: school notices, fee records and student Gate IN/OUT demo.
+const opsWords={
+ en:{management:"School Operations",notice:"School Notices",title:"Notice Title",message:"Notice Message",publish:"Publish Notice",fee:"Fee Records",student:"Student",amount:"Amount",feeStatus:"Fee Status",paid:"Paid",pending:"Pending",date:"Date",save:"Save Record",gate:"Gate IN / OUT",movement:"Movement",time:"Time",lastGate:"Latest Gate Entry",noRecords:"No records available yet.",notAvailable:"Not available",totalFee:"Total Fee",totalAssigned:"Total Fees",collected:"Collected",balance:"Remaining Balance",clear:"Clear"},
+ hi:{management:"स्कूल संचालन",notice:"स्कूल नोटिस",title:"नोटिस का शीर्षक",message:"नोटिस का संदेश",publish:"नोटिस जारी करें",fee:"फीस रिकॉर्ड",student:"विद्यार्थी",amount:"राशि",feeStatus:"फीस की स्थिति",paid:"जमा",pending:"बाकी",date:"तारीख",save:"रिकॉर्ड सेव करें",gate:"गेट IN / OUT",movement:"आवागमन",time:"समय",lastGate:"आखिरी गेट एंट्री",noRecords:"अभी कोई रिकॉर्ड उपलब्ध नहीं है।",notAvailable:"उपलब्ध नहीं",totalFee:"कुल फीस",totalAssigned:"कुल निर्धारित फीस",collected:"जमा फीस",balance:"बाकी फीस",clear:"कोई बकाया नहीं"},
+ pa:{management:"ਸਕੂਲ ਕਾਰਜ",notice:"ਸਕੂਲ ਨੋਟਿਸ",title:"ਨੋਟਿਸ ਦਾ ਸਿਰਲੇਖ",message:"ਨੋਟਿਸ ਦਾ ਸੁਨੇਹਾ",publish:"ਨੋਟਿਸ ਜਾਰੀ ਕਰੋ",fee:"ਫੀਸ ਰਿਕਾਰਡ",student:"ਵਿਦਿਆਰਥੀ",amount:"ਰਕਮ",feeStatus:"ਫੀਸ ਦੀ ਸਥਿਤੀ",paid:"ਜਮ੍ਹਾਂ",pending:"ਬਾਕੀ",date:"ਤਾਰੀਖ",save:"ਰਿਕਾਰਡ ਸੇਵ ਕਰੋ",gate:"ਗੇਟ IN / OUT",movement:"ਆਉਣਾ / ਜਾਣਾ",time:"ਸਮਾਂ",lastGate:"ਆਖਰੀ ਗੇਟ ਐਂਟਰੀ",noRecords:"ਹਾਲੇ ਕੋਈ ਰਿਕਾਰਡ ਉਪਲਬਧ ਨਹੀਂ।",notAvailable:"ਉਪਲਬਧ ਨਹੀਂ",totalFee:"ਕੁੱਲ ਫੀਸ",totalAssigned:"ਕੁੱਲ ਨਿਰਧਾਰਤ ਫੀਸ",collected:"ਜਮ੍ਹਾਂ ਫੀਸ",balance:"ਬਾਕੀ ਫੀਸ",clear:"ਕੋਈ ਬਕਾਇਆ ਨਹੀਂ"}
+};
+function opsText(k){return (opsWords[lang]||opsWords.en)[k]||opsWords.en[k]||k;}
+
+const noticeWords={
+ en:{audience:"Send notice to",school:"Entire School (Parents + Teachers)",parents:"All Parents",teachers:"All Teachers",class:"One Class",student:"One Student / Parent",oneTeacher:"One Teacher",chooseClass:"Choose Class",chooseStudent:"Choose Student",chooseTeacher:"Choose Teacher",target:"Recipient"},
+ hi:{audience:"नोटिस किसे भेजना है",school:"पूरा स्कूल (माता-पिता + शिक्षक)",parents:"सभी अभिभावक",teachers:"सभी शिक्षक",class:"एक कक्षा",student:"एक विद्यार्थी / अभिभावक",oneTeacher:"एक शिक्षक",chooseClass:"कक्षा चुनें",chooseStudent:"विद्यार्थी चुनें",chooseTeacher:"शिक्षक चुनें",target:"प्राप्तकर्ता"},
+ pa:{audience:"ਨੋਟਿਸ ਕਿਸ ਨੂੰ ਭੇਜਣਾ ਹੈ",school:"ਪੂਰਾ ਸਕੂਲ (ਮਾਪੇ + ਅਧਿਆਪਕ)",parents:"ਸਾਰੇ ਮਾਪੇ",teachers:"ਸਾਰੇ ਅਧਿਆਪਕ",class:"ਇੱਕ ਕਲਾਸ",student:"ਇੱਕ ਵਿਦਿਆਰਥੀ / ਮਾਪੇ",oneTeacher:"ਇੱਕ ਅਧਿਆਪਕ",chooseClass:"ਕਲਾਸ ਚੁਣੋ",chooseStudent:"ਵਿਦਿਆਰਥੀ ਚੁਣੋ",chooseTeacher:"ਅਧਿਆਪਕ ਚੁਣੋ",target:"ਪ੍ਰਾਪਤਕਰਤਾ"}
+};
+function noticeText(k){return noticeWords[lang][k]||noticeWords.en[k]||k;}
+function updateNoticeTarget(){
+ const audience=document.getElementById("noticeAudience")?.value,wrap=document.getElementById("noticeTargetWrap"),label=document.getElementById("noticeTargetLabel"),select=document.getElementById("noticeTarget");
+ if(!wrap||!select)return;
+ if(!["class","student","teacher"].includes(audience)){wrap.classList.add("hidden");return;}
+ wrap.classList.remove("hidden");
+ const students=getRecords("pranshi_demo_students"),teachers=getRecords("pranshi_demo_teachers");
+ if(audience==="class"){label.textContent=noticeText("chooseClass");const classes=[...new Set(students.map(s=>s.className).filter(Boolean))];select.innerHTML=classes.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");}
+ if(audience==="student"){label.textContent=noticeText("chooseStudent");select.innerHTML=students.map(s=>`<option value="${escapeHTML(s.id||s.name)}">${escapeHTML(s.name)} (${escapeHTML(s.className||"—")})</option>`).join("");}
+ if(audience==="teacher"){label.textContent=noticeText("chooseTeacher");select.innerHTML=teachers.map((t,i)=>`<option value="${escapeHTML(t.id||String(i))}">${escapeHTML(t.name)}</option>`).join("");}
+}
+function noticeVisibleToParent(n,child){
+ if(!n.audience)return !n.className||n.className==="ALL"||n.className===child.className;
+ if(["school","parents"].includes(n.audience))return true;
+ if(n.audience==="class")return n.target===child.className;
+ if(n.audience==="student")return n.target===(child.id||child.name)||n.target===child.name;
+ return false;
+}
+function noticeVisibleToTeacher(n,teacher){
+ if(!n.audience)return false;
+ if(["school","teachers"].includes(n.audience))return true;
+ if(n.audience==="teacher")return n.target===(teacher?.id||"")||n.target===teacher?.name;
+ if(n.audience==="class")return n.target===teacher?.className;
+ return false;
+}
+function fillOpsStudentLists(){
+ const students=getRecords("pranshi_demo_students"),opts=students.map((x,i)=>`<option value="${i}">${escapeHTML(x.name)} (${escapeHTML(x.className||"—")})</option>`).join("");
+ ["feeStudent"].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=opts||`<option value="">${opsText("noRecords")}</option>`;});
+ updateNoticeTarget();
+}
+function renderOpsRows(){
+ fillOpsStudentLists();
+ const notices=getRecords("pranshi_demo_notices"),fees=getRecords("pranshi_demo_fees");
+ const table=(headers,rows)=>rows.length?`<table class="school-table"><thead><tr>${headers.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`:`<div class="empty">${opsText("noRecords")}</div>`;
+ const nr=document.getElementById("noticeRows"),fr=document.getElementById("feeRows");
+ if(nr)nr.innerHTML=table([opsText("title"),opsText("message"),noticeText("audience"),noticeText("target"),opsText("date")],notices.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(x=>`<tr><td>${escapeHTML(x.title)}</td><td>${escapeHTML(x.message)}</td><td>${escapeHTML(x.audience?noticeText(x.audience):"Class")}</td><td>${escapeHTML(x.target||x.className||"—")}</td><td>${escapeHTML(x.date||"—")}</td></tr>`));
+ if(fr){
+  const totals=calculateFeeSummary();
+  fr.innerHTML=`<div class="stats">
+   <div class="stat"><b>₹${totals.total.toLocaleString("en-IN")}</b><span>${opsText("totalAssigned")}</span></div>
+   <div class="stat"><b>₹${totals.paid.toLocaleString("en-IN")}</b><span>${opsText("collected")}</span></div>
+   <div class="stat"><b>₹${totals.balance.toLocaleString("en-IN")}</b><span>${opsText("balance")}</span></div>
+  </div>`+ (fees.length?`<table class="school-table"><thead><tr><th>${opsText("student")}</th><th>${opsText("amount")}</th><th>${opsText("feeStatus")}</th><th>${opsText("date")}</th><th>${words[lang].action}</th></tr></thead><tbody>${fees.slice().reverse().map((x,j)=>{const i=fees.length-1-j;return `<tr><td>${escapeHTML(x.student)}</td><td>₹${Number(x.amount||0).toLocaleString("en-IN")}</td><td>${escapeHTML(x.status)}</td><td>${escapeHTML(x.date||"—")}</td><td><button class="action-btn edit" onclick="editFee(${i})">${v4("edit")}</button><button class="action-btn danger" onclick="deleteFee(${i})">${v4("delete")}</button></td></tr>`}).join("")}</tbody></table>`:`<div class="empty">${opsText("noRecords")}</div>`);
+ }
+}
+function saveNotice(){
+ const title=document.getElementById("noticeTitle").value.trim(),message=document.getElementById("noticeMessage").value.trim(),audience=document.getElementById("noticeAudience").value,target=document.getElementById("noticeTarget")?.value||"";
+ if(!title||!message){alert(opsText("title")+" & "+opsText("message"));return;}
+ if(["class","student","teacher"].includes(audience)&&!target){alert(noticeText("target"));return;}
+ const rows=getRecords("pranshi_demo_notices");rows.push({title,message,audience,target,date:new Date().toISOString().slice(0,10)});saveRecords("pranshi_demo_notices",rows);renderPrincipal();
+}
+function saveFee(){
+ const students=getRecords("pranshi_demo_students"),idx=Number(document.getElementById("feeStudent").value),student=students[idx],
+ totalFee=Number(document.getElementById("studentTotalFee").value),amount=Number(document.getElementById("feeAmount").value),
+ status=document.getElementById("feeStatus").value,date=document.getElementById("feeDate").value;
+ if(!student||!(totalFee>0)||!(amount>0)||!date){alert(opsText("totalFee")+" / "+opsText("amount")+" / "+opsText("date"));return;}
+ student.totalFee=totalFee;students[idx]=student;saveRecords("pranshi_demo_students",students);
+ const rows=getRecords("pranshi_demo_fees");rows.push({student:student.name,className:student.className,amount,status,date,totalFee});saveRecords("pranshi_demo_fees",rows);renderPrincipal();
+}
+function calculateStudentFee(studentName){
+ const student=getRecords("pranshi_demo_students").find(x=>x.name===studentName)||{};
+ const fees=getRecords("pranshi_demo_fees").filter(x=>x.student===studentName);
+ const total=Number(student.totalFee||fees.reduce((m,x)=>Math.max(m,Number(x.totalFee||0)),0)||0);
+ const paid=fees.filter(x=>x.status==="Paid").reduce((m,x)=>m+Number(x.amount||0),0);
+ return {total,paid,balance:Math.max(0,total-paid)};
+}
+function calculateFeeSummary(){
+ const students=getRecords("pranshi_demo_students");
+ return students.reduce((sum,x)=>{const f=calculateStudentFee(x.name);sum.total+=f.total;sum.paid+=f.paid;sum.balance+=f.balance;return sum;},{total:0,paid:0,balance:0});
+}
+function editFee(i){
+ const rows=getRecords("pranshi_demo_fees"),r=rows[i];if(!r)return;
+ const amount=prompt(opsText("amount"),String(r.amount)),status=prompt(opsText("feeStatus")+" (Paid / Pending)",r.status),date=prompt(opsText("date"),r.date||"");
+ if(amount===null||status===null||date===null||!(Number(amount)>0))return;
+ r.amount=Number(amount);r.status=status==="Paid"?"Paid":"Pending";r.date=date;rows[i]=r;saveRecords("pranshi_demo_fees",rows);renderPrincipal();
+}
+function deleteFee(i){
+ if(!confirm(v4("delete")+"?"))return;
+ const rows=getRecords("pranshi_demo_fees");rows.splice(i,1);saveRecords("pranshi_demo_fees",rows);renderPrincipal();
+}
+
+
+// Version 17: Management summary, attendance counts, common notices, and role ordering.
+words.en.management="School Management"; words.en.managementSub="Committee Dashboard";
+words.hi.management="स्कूल मैनेजमेंट"; words.hi.managementSub="मैनेजमेंट कमेटी डैशबोर्ड";
+words.pa.management="ਸਕੂਲ ਮੈਨੇਜਮੈਂਟ"; words.pa.managementSub="ਕਮੇਟੀ ਡੈਸ਼ਬੋਰਡ";
+const oldSetLanguage=setLanguage;
+setLanguage=function(v){oldSetLanguage(v);const t=words[lang];const a=document.getElementById('roleManagement'),b=document.getElementById('roleManagementSub');if(a)a.textContent=t.management;if(b)b.textContent=t.managementSub;};
+const oldRenderDashboard=renderDashboard;
+renderDashboard=function(){if(role==='management'){renderManagementDashboard();return;}oldRenderDashboard();};
+const oldRenderPrincipal=renderPrincipal;
+renderPrincipal=function(){oldRenderPrincipal();renderPrincipalProfile();addTeacherPhotoField();renderPrincipalTables();};
+function principalProfile(){try{return JSON.parse(localStorage.getItem('pranshi_demo_principal_profile')||'{}')}catch(e){return {};}}
+function savePrincipalProfile(){
+ const p={name:document.getElementById('principalName')?.value.trim()||'',address:document.getElementById('principalAddress')?.value.trim()||'',mobile:document.getElementById('principalMobile')?.value.trim()||'',email:document.getElementById('principalEmail')?.value.trim()||'',qualification:document.getElementById('principalQualification')?.value.trim()||'',experience:document.getElementById('principalExperience')?.value.trim()||'',photo:principalProfile().photo||''};
+ const f=document.getElementById('principalPhotoFile');
+ const finish=photo=>{if(photo)p.photo=photo;localStorage.setItem('pranshi_demo_principal_profile',JSON.stringify(p));alert(lang==='hi'?'प्रिंसिपल की जानकारी सेव हो गई।':lang==='pa'?'ਪ੍ਰਿੰਸੀਪਲ ਦੀ ਜਾਣਕਾਰੀ ਸੇਵ ਹੋ ਗਈ।':'Principal profile saved.');renderPrincipal();};
+ if(f&&f.files&&f.files[0])readStudentPhoto(f.files[0]).then(finish).catch(e=>alert(e.message));else finish('');
+}
+function renderPrincipalProfile(){
+ const w=document.getElementById('roleWorkspace');if(!w)return;const p=principalProfile();
+ const box=document.createElement('div');box.className='section-card';box.innerHTML=`<h3>Principal Profile / प्रिंसिपल की पूरी जानकारी</h3><div class="parent-profile">${p.photo?`<img src="${p.photo}" alt="Principal photo" style="width:86px;height:86px;object-fit:cover;border-radius:50%">`:''}<div class="form-grid" style="flex:1"><input id="principalName" placeholder="Principal Name" value="${escapeHTML(p.name||'')}"><input id="principalMobile" placeholder="Mobile Number" value="${escapeHTML(p.mobile||'')}"><input id="principalEmail" type="email" placeholder="Email Address" value="${escapeHTML(p.email||'')}"><input id="principalAddress" placeholder="Full Address" value="${escapeHTML(p.address||'')}"><input id="principalQualification" placeholder="Qualification" value="${escapeHTML(p.qualification||'')}"><input id="principalExperience" placeholder="Experience" value="${escapeHTML(p.experience||'')}"><label class="field-label">Principal Photo <input id="principalPhotoFile" type="file" accept="image/*"></label></div></div><div class="formrow"><button onclick="savePrincipalProfile()">Save / Edit Principal Details</button></div><p class="mini-note">Profile details and photo are stored in this browser only.</p>`;
+ w.insertBefore(box,w.firstChild);
+}
+function addTeacherPhotoField(){const grid=document.querySelector('#roleWorkspace #teacherNameField')?.parentElement;if(grid&&!document.getElementById('teacherPhotoField')){const label=document.createElement('label');label.className='field-label';label.innerHTML='Teacher Photo (optional) <input id="teacherPhotoField" type="file" accept="image/*">';grid.appendChild(label);}}
+const oldAddTeacherRecord=addTeacherRecord;
+addTeacherRecord=async function(){
+ const name=document.getElementById('teacherNameField')?.value.trim();if(!name){oldAddTeacherRecord();return;}
+ const subject=document.getElementById('teacherSubjectField').value.trim(),className=document.getElementById('teacherClassField').value.trim(),mobile=document.getElementById('teacherMobileField').value.trim(),address=document.getElementById('teacherAddressField').value.trim();
+ try{const file=document.getElementById('teacherPhotoField')?.files[0],photo=file?await readStudentPhoto(file):'';const a=getRecords('pranshi_demo_teachers');a.push({id:'tch_'+Date.now(),name,subject,className,mobile,address,photo});saveRecords('pranshi_demo_teachers',a);renderPrincipal();}catch(e){alert(e.message||'Could not save teacher photo.');}
+};
+// Show teacher photo, contact details and edit controls in Principal dashboard.
+renderPrincipalTables=function(){
+ const t=words[lang],teachers=getRecords('pranshi_demo_teachers'),students=getRecords('pranshi_demo_students');
+ const tt=document.getElementById('teacherRecords'),st=document.getElementById('studentRecords');
+ if(tt)tt.innerHTML=teachers.length?`<table class="school-table"><thead><tr><th>Photo</th><th>${t.teacherName}</th><th>${t.subject}</th><th>${t.className}</th><th>Mobile</th><th>Address</th><th>${t.action}</th></tr></thead><tbody>${teachers.map((x,i)=>`<tr><td>${x.photo?`<img src="${x.photo}" alt="Teacher" style="width:46px;height:46px;object-fit:cover;border-radius:50%">`:'—'}</td><td>${escapeHTML(x.name)}</td><td>${escapeHTML(x.subject||'')}</td><td>${escapeHTML(x.className||'')}</td><td>${escapeHTML(x.mobile||'—')}</td><td>${escapeHTML(x.address||'—')}</td><td><button class="action-btn edit" onclick="editPerson('teacher',${i})">${v4('edit')}</button><button class="action-btn danger" onclick="deletePerson('teacher',${i})">${v4('delete')}</button></td></tr>`).join('')}</tbody></table>`:`<div class="empty">${t.noTeachers}</div>`;
+ if(st){st.innerHTML=`<input id="studentSearchField" placeholder="${profileText('search')}" oninput="filterStudentProfiles(this.value)" style="margin-bottom:12px;width:100%"><div id="studentProfileTable">${students.length?studentProfileTable(students):`<div class="empty">${t.noStudents}</div>`}</div>`;}
+};
+// Preserve existing edit workflow while allowing a teacher photo to be changed by choosing a new file on edit.
+const oldEditPerson=editPerson;
+editPerson=function(kind,i){
+ if(kind!=='teacher'){oldEditPerson(kind,i);return;}
+ const rows=getRecords('pranshi_demo_teachers'),r=rows[i];if(!r)return;
+ const name=prompt(words[lang].teacherName,r.name||'');if(name===null||!name.trim())return;
+ const subject=prompt(words[lang].subject,r.subject||'');if(subject===null)return;const cls=prompt(words[lang].className,r.className||'');if(cls===null)return;const mobile=prompt(teacherText('mobile'),r.mobile||'');if(mobile===null)return;const address=prompt(teacherText('address'),r.address||'');if(address===null)return;
+ rows[i]={...r,name:name.trim(),subject,className:cls,mobile,address};saveRecords('pranshi_demo_teachers',rows);renderPrincipal();
+};
+function renderManagementDashboard(){
+ const t=words[lang],teachers=getRecords('pranshi_demo_teachers'),students=getRecords('pranshi_demo_students'),p=principalProfile();
+ const today=new Date().toISOString().slice(0,10),attendance=getRecords('pranshi_demo_attendance').filter(x=>x.date===today);
+ const present=attendance.filter(x=>String(x.status||'').toLowerCase()==='present').length;
+ const absent=attendance.filter(x=>String(x.status||'').toLowerCase()==='absent').length;
+ const marked=present+absent,notMarked=Math.max(0,students.length-marked);
+ const allNotices=getRecords('pranshi_demo_notices').slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ // Management sees school-wide and group notices, not private one-student/one-teacher notices.
+ const commonNotices=allNotices.filter(n=>['school','teachers','parents'].includes(n.audience)||(!n.audience&&(!n.className||n.className==='ALL'))).slice(0,5);
+ const audienceLabel=n=>({school:'Whole School',teachers:'Teachers',parents:'Students / Parents'})[n.audience]||'Whole School';
+ document.getElementById('dashRole').textContent=t.management;document.getElementById('dashTitle').textContent=t.management;
+ document.getElementById('roleWorkspace').innerHTML=`
+ <div class="stats">
+  <div class="stat"><b>${students.length}</b><span>Total Students</span></div>
+  <div class="stat"><b>${present}</b><span>Present Today</span></div>
+  <div class="stat"><b>${absent}</b><span>Absent Today</span></div>
+  <div class="stat"><b>${notMarked}</b><span>Attendance Not Marked</span></div>
+ </div>
+ <div class="section-card"><h3>Principal Information</h3><div class="parent-profile">${p.photo?`<img src="${p.photo}" alt="Principal" style="width:90px;height:90px;object-fit:cover;border-radius:50%">`:''}<div><p><b>${escapeHTML(p.name||'Not added yet')}</b></p><p>${escapeHTML(p.address||'—')}</p><p>${escapeHTML(p.mobile||'—')} · ${escapeHTML(p.email||'—')}</p><p>${escapeHTML(p.qualification||'')} ${escapeHTML(p.experience||'')}</p></div></div><p class="mini-note">To edit the Principal profile, open the Principal Dashboard.</p></div>
+ <div class="section-card"><h3>${t.teachers} (${teachers.length})</h3>${teachers.length?`<div class="table-wrap"><table class="school-table"><thead><tr><th>Photo</th><th>${t.teacherName}</th><th>${t.subject}</th><th>${t.className}</th><th>Mobile</th></tr></thead><tbody>${teachers.map(x=>`<tr><td>${x.photo?`<img src="${x.photo}" alt="Teacher" style="width:42px;height:42px;object-fit:cover;border-radius:50%">`:'—'}</td><td>${escapeHTML(x.name)}</td><td>${escapeHTML(x.subject||'—')}</td><td>${escapeHTML(x.className||'—')}</td><td>${escapeHTML(x.mobile||'—')}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${t.noTeachers}</div>`}</div>
+ <div class="section-card"><div class="dashhead"><h3 style="margin:0">School Notices</h3><span class="mini-note">Latest 5 common notices</span></div>${commonNotices.length?commonNotices.map(n=>`<div class="item"><b>${escapeHTML(n.title||'Notice')}</b><span>${escapeHTML(n.message||'')}</span><div class="mini-note">${escapeHTML(n.date||'—')} · ${audienceLabel(n)}</div></div>`).join(''):`<div class="empty">No school-wide or group notices available.</div>`}<p class="mini-note">Older notices should be opened from the Notices / Records section in the Principal dashboard.</p></div>
+ <p class="mini-note">Attendance figures use records marked for today (${today}). This demo stores information in this browser; real role permissions need a secure backend.</p>`;
+}
+
+
+// Version 17: role-scoped class-head access, attendance summaries, and NEW/OLDER labels.
+let currentUserName = "";
+const v16Today = () => new Date().toISOString().slice(0,10);
+function v16IsNew(date){
+  if(!date) return false;
+  const d = new Date(date+"T00:00:00"), now = new Date(v16Today()+"T00:00:00");
+  const days = Math.floor((now-d)/86400000);
+  return days >= 0 && days <= 3;
+}
+function v16Badge(date){
+  return v16IsNew(date)
+    ? '<span class="tag status-active" style="margin-left:6px">NEW / नया</span>'
+    : '<span class="tag" style="margin-left:6px">OLDER / पुराना</span>';
+}
+function v16CurrentTeacher(){
+  const name = (currentUserName || document.getElementById("nameInput")?.value || "").trim().toLowerCase();
+  return getRecords("pranshi_demo_teachers").find(x => String(x.name||"").trim().toLowerCase() === name) || null;
+}
+const oldLoginV16 = login;
+login = function(){
+  currentUserName = document.getElementById("nameInput")?.value.trim() || "";
+  if(role === "teacher" && !currentUserName){
+    alert(lang==="hi" ? "कृपया Teacher का वही नाम लिखें जो Principal ने रिकॉर्ड में जोड़ा है।" : lang==="pa" ? "ਕਿਰਪਾ ਕਰਕੇ ਅਧਿਆਪਕ ਦਾ ਉਹੀ ਨਾਮ ਲਿਖੋ ਜੋ ਪ੍ਰਿੰਸੀਪਲ ਨੇ ਜੋੜਿਆ ਹੈ।" : "Enter the exact teacher name saved by the Principal.");
+    return;
+  }
+  oldLoginV16();
+};
+
+const oldRenderPrincipalAttendanceV16 = renderPrincipalAttendance;
+renderPrincipalAttendance = function(){
+  oldRenderPrincipalAttendanceV16();
+  const target = document.getElementById("teacherAttendanceSummary");
+  if(!target) return;
+  const teachers = getRecords("pranshi_demo_teachers");
+  const date = document.getElementById("principalAttendanceDate")?.value || v16Today();
+  const rows = getRecords("pranshi_demo_teacher_attendance").filter(x=>x.date===date);
+  const present = rows.filter(x=>String(x.status||"").toLowerCase()==="present").length;
+  const absent = rows.filter(x=>String(x.status||"").toLowerCase()==="absent").length;
+  target.innerHTML = `<div class="stats">
+    <div class="stat"><b>${teachers.length}</b><span>Total Teachers</span></div>
+    <div class="stat"><b>${present}</b><span>Teachers Present</span></div>
+    <div class="stat"><b>${absent}</b><span>Teachers Absent</span></div>
+    <div class="stat"><b>${Math.max(0,teachers.length-present-absent)}</b><span>Not Marked</span></div>
+  </div>`;
+};
+const oldRenderPrincipalV16 = renderPrincipal;
+renderPrincipal = function(){
+  oldRenderPrincipalV16();
+  const workspace = document.getElementById("roleWorkspace");
+  if(!workspace || document.getElementById("teacherAttendanceSummary")) return;
+  const box = document.createElement("div");
+  box.className = "section-card";
+  box.innerHTML = `<h3>Teacher Attendance Summary / शिक्षक उपस्थिति सारांश</h3>
+    <div id="teacherAttendanceSummary"></div>`;
+  const attendancePanel = document.getElementById("principalAttendanceDate")?.closest(".section-card");
+  if(attendancePanel) attendancePanel.parentNode.insertBefore(box, attendancePanel);
+  else workspace.appendChild(box);
+  renderPrincipalAttendance();
+};
+
+// A teacher is the head of the class recorded in that teacher's Class field.
+// If the login name does not match a saved teacher, no student records are shown.
+renderTeacher = function(){
+  const t = words[lang], teacher = v16CurrentTeacher(), allStudents = getRecords("pranshi_demo_students");
+  const workspace = document.getElementById("roleWorkspace");
+  if(!teacher){
+    workspace.innerHTML = `<div class="section-card"><h3>Teacher Dashboard</h3>
+      <p>Teacher profile not found. Please use the exact teacher name added by the Principal, and confirm that your profile has a class assigned.</p></div>`;
+    return;
+  }
+  const className = String(teacher.className||"").trim();
+  if(!className){
+    workspace.innerHTML = `<div class="section-card"><h3>Class Head Not Assigned</h3><p>Please ask the Principal to assign your class in the Teacher record.</p></div>`;
+    return;
+  }
+  const students = allStudents.filter(s=>String(s.className||"").trim().toLowerCase()===className.toLowerCase());
+  const today = v16Today();
+  const attendance = getRecords("pranshi_demo_attendance").filter(x=>String(x.className||"").trim().toLowerCase()===className.toLowerCase());
+  const todays = attendance.filter(x=>x.date===today);
+  const present = todays.filter(x=>String(x.status||"").toLowerCase()==="present").length;
+  const absent = todays.filter(x=>String(x.status||"").toLowerCase()==="absent").length;
+  const marked = present+absent;
+  const homework = getRecords("pranshi_demo_homework").filter(x=>String(x.className||"").trim().toLowerCase()===className.toLowerCase());
+  const options = students.map((s,i)=>`<option value="${i}">${escapeHTML(s.name)} (${escapeHTML(s.className||"—")})</option>`).join("");
+  const notices = getRecords("pranshi_demo_notices").filter(n=>{
+    if(["school","teachers"].includes(n.audience)) return true;
+    if(n.audience==="class") return String(n.target||n.className||"").toLowerCase()===className.toLowerCase();
+    return false;
+  }).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  workspace.innerHTML = `
+    <div class="section-card"><h3>Class Head: ${escapeHTML(className)}</h3><p class="mini-note">Only students and attendance for your assigned class are shown.</p></div>
+    <div class="stats">
+      <div class="stat"><b>${students.length}</b><span>Students in Your Class</span></div>
+      <div class="stat"><b>${present}</b><span>Present Today</span></div>
+      <div class="stat"><b>${absent}</b><span>Absent Today</span></div>
+      <div class="stat"><b>${Math.max(0,students.length-marked)}</b><span>Not Marked Today</span></div>
+    </div>
+    <div class="tool-grid">
+      <div class="section-card"><h3>${v4("attendanceTitle")}</h3>
+        <label>${v4("date")}</label><input id="attendanceDate" type="date" value="${today}">
+        <label>${v4("student")}</label><select id="attendanceStudent">${options}</select>
+        <label>${v4("attendance")}</label><select id="attendanceStatus"><option value="Present">${v4("present")}</option><option value="Absent">${v4("absent")}</option></select>
+        <div class="formrow"><button onclick="saveAttendance()">${v4("markAttendance")}</button></div>
+      </div>
+      <div class="section-card"><h3>${v4("homeworkTitle")}</h3>
+        <label>${v4("workType")}</label><select id="homeworkType"><option value="Homework">${v4("homework")}</option><option value="Class Work">${v4("classwork")}</option></select>
+        <label>${v4("description")}</label><textarea id="homeworkDescription" placeholder="${v4("description")}"></textarea>
+        <label>${v4("assignedDate")}</label><input id="homeworkDate" type="date" value="${today}">
+        <label>${v4("dueDate")}</label><input id="homeworkDue" type="date">
+        <div class="formrow"><button onclick="saveHomework()">${v4("addHomework")}</button></div>
+      </div>
+    </div>
+    <div class="section-card"><h3>Student Attendance Summary</h3>
+      <div class="stats"><div class="stat"><b>${students.length}</b><span>Total Students</span></div><div class="stat"><b>${present}</b><span>Present</span></div><div class="stat"><b>${absent}</b><span>Absent</span></div><div class="stat"><b>${Math.max(0,students.length-marked)}</b><span>Not Marked</span></div></div>
+      ${students.length ? `<div class="table-wrap"><table class="school-table"><thead><tr><th>Student</th><th>Class</th><th>Today</th></tr></thead><tbody>${students.map(s=>{const a=todays.find(x=>x.student===s.name);return `<tr><td>${escapeHTML(s.name)}</td><td>${escapeHTML(s.className||"")}</td><td>${a?escapeHTML(a.status):"Not Marked"}</td></tr>`}).join("")}</tbody></table></div>` : `<div class="empty">No students are assigned to your class yet.</div>`}
+    </div>
+    <div class="section-card"><h3>${v4("attendanceTitle")} History</h3><div id="attendanceRows"></div></div>
+    <div class="section-card"><h3>${v4("homeworkTitle")} History</h3><div id="homeworkRows"></div></div>
+    <div class="section-card"><h3>Notices for School / Teachers / Your Class</h3>
+      ${notices.length?notices.slice(0,10).map(n=>`<div class="item"><b>${escapeHTML(n.title||"Notice")}${v16Badge(n.date)}</b><span>${escapeHTML(n.message||"")}</span><div class="mini-note">${escapeHTML(n.date||"—")}</div></div>`).join(""):`<div class="empty">No relevant notices available.</div>`}
+    </div>`;
+  renderTeacherRows();
+};
+
+// Lock student attendance, homework and history to the logged-in class head.
+saveAttendance = function(){
+  const teacher = v16CurrentTeacher();
+  if(!teacher || !teacher.className){alert("Class head profile is not available.");return;}
+  const students = getRecords("pranshi_demo_students").filter(s=>String(s.className||"").trim().toLowerCase()===String(teacher.className).trim().toLowerCase());
+  const student = students[Number(document.getElementById("attendanceStudent")?.value||0)];
+  const date = document.getElementById("attendanceDate")?.value, status=document.getElementById("attendanceStatus")?.value;
+  if(!student || !date) return;
+  let rows=getRecords("pranshi_demo_attendance");
+  rows=rows.filter(x=>!(x.student===student.name&&x.date===date));
+  rows.push({student:student.name,className:student.className,date,status});
+  saveRecords("pranshi_demo_attendance",rows);renderTeacher();
+};
+saveHomework = function(){
+  const teacher=v16CurrentTeacher();
+  if(!teacher || !teacher.className){alert("Class head profile is not available.");return;}
+  const description=document.getElementById("homeworkDescription")?.value.trim(),date=document.getElementById("homeworkDate")?.value,due=document.getElementById("homeworkDue")?.value,type=document.getElementById("homeworkType")?.value;
+  if(!description||!date){alert("Enter the work details and date.");return;}
+  const rows=getRecords("pranshi_demo_homework");
+  rows.unshift({targetType:"class",className:teacher.className,studentName:"",description,due,date,type,teacherName:teacher.name});
+  saveRecords("pranshi_demo_homework",rows);renderTeacher();
+};
+renderTeacherRows = function(){
+  const teacher=v16CurrentTeacher();
+  if(!teacher || !teacher.className) return;
+  const cls=String(teacher.className).trim().toLowerCase();
+  const a=getRecords("pranshi_demo_attendance").map((x,i)=>({x,i})).filter(o=>String(o.x.className||"").trim().toLowerCase()===cls);
+  const h=getRecords("pranshi_demo_homework").map((x,i)=>({x,i})).filter(o=>String(o.x.className||"").trim().toLowerCase()===cls);
+  const at=document.getElementById("attendanceRows"), ht=document.getElementById("homeworkRows");
+  if(at) at.innerHTML=a.length?`<table class="school-table"><thead><tr><th>Student</th><th>Class</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody>${a.map(({x,i})=>`<tr><td>${escapeHTML(x.student)}</td><td>${escapeHTML(x.className||"")}</td><td>${escapeHTML(x.date||"")}</td><td>${escapeHTML(x.status||"")}</td><td><button class="action-btn edit" onclick="editAttendance(${i})">${v4("edit")}</button><button class="action-btn danger" onclick="deleteTeacherRow('attendance',${i})">${v4("delete")}</button></td></tr>`).join("")}</tbody></table>`:`<div class="empty">${v4("noAttendance")}</div>`;
+  if(ht) ht.innerHTML=h.length?`<table class="school-table"><thead><tr><th>Date</th><th>Type</th><th>Class</th><th>Description</th><th>Due</th><th>Action</th></tr></thead><tbody>${h.sort((a,b)=>(b.x.date||"").localeCompare(a.x.date||"")).map(({x,i})=>`<tr><td>${escapeHTML(x.date||"—")}${v16Badge(x.date)}</td><td>${escapeHTML(x.type||"Homework")}</td><td>${escapeHTML(x.className||"")}</td><td>${escapeHTML(x.description||"")}</td><td>${escapeHTML(x.due||"—")}</td><td><button class="action-btn edit" onclick="editHomework(${i})">${v4("edit")}</button><button class="action-btn danger" onclick="deleteTeacherRow('homework',${i})">${v4("delete")}</button></td></tr>`).join("")}</tbody></table>`:`<div class="empty">${v4("noHomework")}</div>`;
+};
+
+// Management summary: teacher totals + teacher attendance + common notices only.
+renderManagementDashboard = function(){
+  const t=words[lang], teachers=getRecords("pranshi_demo_teachers"), students=getRecords("pranshi_demo_students"), p=principalProfile();
+  const today=v16Today(), rows=getRecords("pranshi_demo_teacher_attendance").filter(x=>x.date===today);
+  const present=rows.filter(x=>String(x.status||"").toLowerCase()==="present").length;
+  const absent=rows.filter(x=>String(x.status||"").toLowerCase()==="absent").length;
+  const notMarked=Math.max(0,teachers.length-present-absent);
+  const notices=getRecords("pranshi_demo_notices").filter(n=>["school","teachers","parents","class"].includes(n.audience) || (!n.audience && (!n.className || n.className==="ALL"))).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  const audience=n=>({school:"Whole School",teachers:"Teachers",parents:"Students / Parents",class:"Class Notice"})[n.audience]||"Whole School";
+  document.getElementById("dashRole").textContent=t.management; document.getElementById("dashTitle").textContent=t.management;
+  document.getElementById("roleWorkspace").innerHTML=`
+   <div class="stats">
+    <div class="stat"><b>${teachers.length}</b><span>Total Teachers</span></div>
+    <div class="stat"><b>${present}</b><span>Teachers Present Today</span></div>
+    <div class="stat"><b>${absent}</b><span>Teachers Absent Today</span></div>
+    <div class="stat"><b>${notMarked}</b><span>Teacher Attendance Not Marked</span></div>
+    <div class="stat"><b>${students.length}</b><span>Total Students</span></div>
+   </div>
+   <div class="section-card"><h3>Principal Information</h3><div class="parent-profile">${p.photo?`<img src="${p.photo}" alt="Principal" style="width:90px;height:90px;object-fit:cover;border-radius:50%">`:''}<div><p><b>${escapeHTML(p.name||"Not added yet")}</b></p><p>${escapeHTML(p.address||"—")}</p><p>${escapeHTML(p.mobile||"—")} · ${escapeHTML(p.email||"—")}</p><p>${escapeHTML(p.qualification||"")} ${escapeHTML(p.experience||"")}</p></div></div><p class="mini-note">To edit the Principal profile, open the Principal Dashboard.</p></div>
+   <div class="section-card"><h3>Teacher Attendance Summary</h3>${teachers.length?`<div class="table-wrap"><table class="school-table"><thead><tr><th>Teacher</th><th>Class</th><th>Today</th></tr></thead><tbody>${teachers.map(x=>{const a=rows.find(r=>r.teacher===x.name||r.teacherName===x.name);return `<tr><td>${escapeHTML(x.name)}</td><td>${escapeHTML(x.className||"—")}</td><td>${escapeHTML(a?.status||"Not Marked")}</td></tr>`}).join("")}</tbody></table></div>`:`<div class="empty">${t.noTeachers}</div>`}</div>
+   <div class="section-card"><h3>School Notices <span class="mini-note">Latest common notices</span></h3>${notices.length?notices.slice(0,8).map(n=>`<div class="item"><b>${escapeHTML(n.title||"Notice")}${v16Badge(n.date)}</b><span>${escapeHTML(n.message||"")}</span><div class="mini-note">${escapeHTML(n.date||"—")} · ${audience(n)}</div></div>`).join(""):`<div class="empty">No school-wide or group notices available.</div>`}<p class="mini-note">Old notices remain available in the Principal dashboard under Notice Records.</p></div>
+   <p class="mini-note">Attendance figures are based on records saved for ${today}. This is a browser-only demo; role permissions need a secure backend in production.</p>`;
+};
+
+
+// Guard edit/delete handlers too, so a class head cannot modify another class through an old row index.
+editAttendance = function(i){
+  const teacher=v16CurrentTeacher(), rows=getRecords("pranshi_demo_attendance"), r=rows[i];
+  if(!teacher || !r || String(r.className||"").trim().toLowerCase()!==String(teacher.className||"").trim().toLowerCase()) return;
+  const value=prompt(v4("attendance")+" (Present / Absent)",r.status);
+  if(value===null)return;
+  r.status=value;saveRecords("pranshi_demo_attendance",rows);renderTeacher();
+};
+editHomework = function(i){
+  const teacher=v16CurrentTeacher(), rows=getRecords("pranshi_demo_homework"), r=rows[i];
+  if(!teacher || !r || String(r.className||"").trim().toLowerCase()!==String(teacher.className||"").trim().toLowerCase()) return;
+  const desc=prompt(v4("description"),r.description||"");
+  if(desc===null || !desc.trim())return;
+  const due=prompt(v4("dueDate"),r.due||"");
+  if(due===null)return;
+  const date=prompt(v4("assignedDate"),r.date||"");
+  if(date===null)return;
+  const type=prompt(v4("workType")+" (Homework / Class Work)",r.type||"Homework");
+  if(type===null)return;
+  r.description=desc.trim();r.due=due;r.date=date;r.type=type;
+  // Keep the work attached to this teacher's assigned class.
+  r.className=teacher.className;
+  saveRecords("pranshi_demo_homework",rows);renderTeacher();
+};
+deleteTeacherRow = function(kind,i){
+  const teacher=v16CurrentTeacher();
+  if(!teacher || !teacher.className)return;
+  const key=kind==="attendance"?"pranshi_demo_attendance":"pranshi_demo_homework";
+  const rows=getRecords(key),r=rows[i];
+  if(!r || String(r.className||"").trim().toLowerCase()!==String(teacher.className).trim().toLowerCase())return;
+  if(!confirm(v4("delete")+"?"))return;
+  rows.splice(i,1);saveRecords(key,rows);renderTeacher();
+};
+
+// Give notices a clear NEW / OLDER label in Principal's historical notice list too.
+const oldRenderOpsRowsV16 = renderOpsRows;
+renderOpsRows = function(){
+  oldRenderOpsRowsV16();
+  const table=document.querySelector("#noticeRows table tbody");
+  if(!table)return;
+  const notices=getRecords("pranshi_demo_notices").slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  [...table.rows].forEach((row,i)=>{
+    const n=notices[i], cell=row.cells[0];
+    if(n && cell && !cell.querySelector(".tag")) cell.innerHTML=escapeHTML(n.title||"Notice")+v16Badge(n.date);
+  });
+};
+
+
+/* VERSION 17 SECURITY LAYER
+   Demo password gate + school-scoped browser data. This is not production authentication. */
+const V17_AUTH_KEY = "pranshi_v17_accounts";
+const V17_ACTIVE_KEY = "pranshi_v17_active_school";
+let v17User = null;
+let v17CurrentSchoolId = localStorage.getItem(V17_ACTIVE_KEY) || "__default__";
+let v17BadAttempts = 0, v17LockUntil = 0, v17LastActivity = Date.now();
+const v17GetAccounts = () => { try { return JSON.parse(localStorage.getItem(V17_AUTH_KEY)||"[]"); } catch(e){ return []; } };
+const v17SaveAccounts = a => localStorage.setItem(V17_AUTH_KEY, JSON.stringify(a));
+const v17Esc = v => escapeHTML(v==null?"":String(v));
+function v17ScopedKey(key, schoolId=v17CurrentSchoolId){ return "pranshi_v17_school_"+String(schoolId||"__default__")+"_"+key; }
+
+// Scope school records to the selected school. Existing V16 records are migrated into a legacy/default school once.
+const v17OldGetRecords = getRecords;
+const v17OldSaveRecords = saveRecords;
+getRecords = function(key){
+  const scoped = v17ScopedKey(key);
+  try {
+    let value = localStorage.getItem(scoped);
+    if(value === null && v17CurrentSchoolId === "__default__"){
+      value = localStorage.getItem(key);
+      if(value !== null) localStorage.setItem(scoped,value);
+    }
+    return JSON.parse(value || "[]");
+  } catch(e){ return []; }
+};
+saveRecords = function(key,data){ localStorage.setItem(v17ScopedKey(key),JSON.stringify(data)); };
+
+// Principal profile must also be isolated per school.
+principalProfile = function(){try{return JSON.parse(localStorage.getItem(v17ScopedKey("pranshi_demo_principal_profile"))||"{}")}catch(e){return {};}}
+savePrincipalProfile = (function(oldSave){
+ return async function(){
+  const p={name:document.getElementById('principalName')?.value.trim()||'',address:document.getElementById('principalAddress')?.value.trim()||'',mobile:document.getElementById('principalMobile')?.value.trim()||'',email:document.getElementById('principalEmail')?.value.trim()||'',qualification:document.getElementById('principalQualification')?.value.trim()||'',experience:document.getElementById('principalExperience')?.value.trim()||'',photo:principalProfile().photo||''};
+  const f=document.getElementById('principalPhotoFile');
+  const finish=photo=>{if(photo)p.photo=photo;localStorage.setItem(v17ScopedKey('pranshi_demo_principal_profile'),JSON.stringify(p));alert(lang==='hi'?'प्रिंसिपल की जानकारी सेव हो गई।':lang==='pa'?'ਪ੍ਰਿੰਸੀਪਲ ਦੀ ਜਾਣਕਾਰੀ ਸੇਵ ਹੋ ਗਈ।':'Principal profile saved.');renderPrincipal();};
+  if(f&&f.files&&f.files[0]){try{finish(await readStudentPhoto(f.files[0]));}catch(e){alert(e.message||'Could not save profile.');}}else finish('');
+ };
+})(savePrincipalProfile);
+
+function v17AddLoginFields(){
+ const row=document.querySelector("#loginSection .loginrow");
+ if(row && !document.getElementById("passwordInput")){
+  const pw=document.createElement("input");pw.id="passwordInput";pw.type="password";pw.autocomplete="current-password";pw.placeholder="Password / पासवर्ड";pw.setAttribute("aria-label","Password");
+  row.insertBefore(pw,row.querySelector("button"));
+ }
+ const note=document.getElementById("demoNote");
+ if(note) note.textContent="Version 19 demo: responsive school dashboard with role-based notice deletion. Data is stored in this browser; production-grade security and online sync require a secure server.";
+}
+function v17Hash(p){ // lightweight obfuscation only; not cryptographic protection
+ let h=2166136261; for(let i=0;i<p.length;i++){h^=p.charCodeAt(i);h=Math.imul(h,16777619);} return "v17_"+(h>>>0).toString(16);
+}
+function v17AccountSchoolName(id){
+ if(id==="__default__")return "Legacy / Default School";
+ return getSchools().find(x=>String(x.id)===String(id))?.name || "Unknown School";
+}
+function v17AccountForm(){
+ const schools=getSchools();
+ const schoolOptions=`<option value="__default__">Legacy / Default School (existing V16 data)</option>`+schools.map(x=>`<option value="${v17Esc(x.id)}">${v17Esc(x.name)}</option>`).join("");
+ return `<div class="section-card" id="v17AccountsPanel"><h3>🔐 Security & User Accounts / सुरक्षा और अकाउंट</h3>
+ <p class="mini-note">Super Admin can create separate logins for each school. Each account is assigned to one school and one role. Super Admin can switch between school data spaces.</p>
+ <div class="form-grid">
+ <input id="v17NewUserName" placeholder="Full name / पूरा नाम">
+ <input id="v17NewUserLogin" placeholder="Login ID / लॉगिन आईडी">
+ <input id="v17NewUserPass" type="password" placeholder="Temporary password (min 6 chars)">
+ <select id="v17NewUserRole"><option value="management">School Management</option><option value="principal">Principal</option><option value="teacher">Teacher / Class Head</option><option value="parent">Parent</option><option value="admin">Super Admin</option></select>
+ <select id="v17NewUserSchool">${schoolOptions||'<option value="">पहले Add New School करें</option>'}</select>
+ <input id="v17NewUserClass" placeholder="Class for Teacher (e.g. 5-A)">
+ </div>
+ <div class="formrow"><button onclick="v17CreateAccount()">Create Account</button></div>
+ <div class="mini-note">Passwords in this HTML demo are only lightly obfuscated in localStorage. Do not use real or reused passwords.</div>
+ <div class="table-wrap" id="v17AccountTable"></div>
+ <div class="section-card"><h3>Open a School's Data / स्कूल का डेटा खोलें</h3>
+ <div class="formrow"><select id="v17SwitchSchool">${schoolOptions}</select><button onclick="v17SwitchSchool()">Switch School</button></div>
+ <p class="mini-note">Switching changes which school's records the Super Admin is viewing. Locking a school blocks its non-Super-Admin accounts.</p></div>
+ </div>`;
+}
+function v17CreateAccount(){
+ if(!v17User || v17User.role!=="admin"){alert("Only Super Admin can create accounts.");return;}
+</html>
