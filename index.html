@@ -111,8 +111,8 @@ footer{max-width:1240px}
    <button class="role" data-role="parent" onclick="chooseRole('parent')"><span class="emoji">👨‍👩‍👧</span><strong id="roleParent">Parent</strong><small id="roleParentSub">Child Updates</small></button>
   </div>
   <div class="panel">
-   <h3 id="loginTitle">Demo Login</h3>
-   <div class="loginrow"><input id="nameInput" placeholder="Login ID / लॉगिन आईडी" autocomplete="username"><input id="passwordInput" type="password" placeholder="Password / पासवर्ड" autocomplete="current-password" aria-label="Password"><button onclick="login()" id="loginButton">Open Dashboard</button></div>
+   <h3 id="loginTitle">Login / लॉगिन</h3>
+   <div class="loginrow"><input id="nameInput" placeholder="Login ID / लॉगिन आईडी" autocomplete="username"><button onclick="login()" id="loginButton">Open Dashboard</button></div>
    <div class="notice" id="demoNote">Phase 1 Demo: School, teacher, student, attendance, homework, notices and fee management. Demo data stays in this browser; real secure accounts and online sync are not connected.</div>
   </div>
  </section>
@@ -123,12 +123,12 @@ footer{max-width:1240px}
   </div>
  </section>
 </main>
-<footer id="footerText">Pranshi Edu Tech • Version 20 • Browser Demo</footer>
+<footer id="footerText">Pranshi Edu Tech • Version 14 • LocalStorage Demo</footer>
 <script>
 const words={
- en:{tagline:"SMART SCHOOL MANAGEMENT",welcome:"One Platform for Your School",sub:"Choose Your Role to Open the Demo Dashboard.",admin:"Super Admin",adminSub:"Manage Schools",principal:"Principal",principalSub:"School Overview",teacher:"Teacher",teacherSub:"Class and Homework",parent:"Parent",parentSub:"Child Updates",login:"Demo Login",open:"Open Dashboard",note:"Phase 1 Demo: School, teacher, student, attendance, homework, notices and fee management. Demo data stays in this browser; real secure accounts and online sync are not connected.",role:"Dashboard",welcomeName:"Welcome",switch:"Switch Role",updates:"School Updates",actions:"Quick Actions",footer:"Pranshi Edu Tech • Version 19 • Responsive School Suite",addSchool:"Add New School",schoolName:"School Name",schoolCity:"City",schoolExpiry:"Expiry Date",addButton:"Add School",schoolList:"School List",school:"School",city:"City",expiry:"Expiry Date",status:"Status",action:"Action",active:"Active",locked:"Locked",lock:"Lock",unlock:"Unlock",noSchools:"No schools added yet. Add your first school above.",sample:"Sample Dashboard",sampleInfo:"This section is a demo preview. We will build its working features one by one.",teachers:"Teacher Management",addTeacher:"Add Teacher",teacherName:"Teacher Name",subject:"Subject",className:"Class",addTeacherButton:"Save Teacher",teacherList:"Teacher List",students:"Student Management",addStudent:"Add Student",studentName:"Student Name",guardian:"Parent / Guardian Name",addStudentButton:"Save Student",studentList:"Student List",noTeachers:"No teachers added yet.",noStudents:"No students added yet.",stats:[["Schools",""],["Active Schools",""],["Locked Schools",""],["Total Students","—"]],items:["Welcome to Pranshi Edu Tech.","Add your first school using the form below.","Your school list is saved in this browser on this laptop."],buttons:["School Management","Coming Next","Coming Next"]},
- hi:{tagline:"स्मार्ट स्कूल मैनेजमेंट",welcome:"आपके स्कूल के लिए एक ही प्लेटफॉर्म",sub:"डेमो डैशबोर्ड खोलने के लिए अपनी भूमिका चुनें।",admin:"सुपर एडमिन",adminSub:"स्कूल मैनेज करें",principal:"प्रिंसिपल",principalSub:"स्कूल की जानकारी",teacher:"शिक्षक",teacherSub:"कक्षा और होमवर्क",parent:"अभिभावक",parentSub:"बच्चे की जानकारी",login:"डेमो लॉगिन",open:"डैशबोर्ड खोलें",note:"यह शुरुआती डेमो है। इसमें अभी असली अकाउंट या ऑनलाइन डेटाबेस नहीं है। केवल नमूना जानकारी इस्तेमाल करें।",role:"डैशबोर्ड",welcomeName:"स्वागत है",switch:"भूमिका बदलें",updates:"स्कूल अपडेट",actions:"जल्दी करें",footer:"Pranshi Edu Tech • शुरुआती डेमो • डेटा इसी ब्राउज़र में रहता है।",addSchool:"नया स्कूल जोड़ें",schoolName:"स्कूल का नाम",schoolCity:"शहर",schoolExpiry:"एक्सपायरी तारीख",addButton:"स्कूल जोड़ें",schoolList:"स्कूल की सूची",school:"स्कूल",city:"शहर",expiry:"एक्सपायरी तारीख",status:"स्थिति",action:"काम",active:"चालू",locked:"लॉक",lock:"लॉक करें",unlock:"अनलॉक करें",noSchools:"अभी कोई स्कूल नहीं जोड़ा गया है। ऊपर पहला स्कूल जोड़ें।",sample:"डेमो डैशबोर्ड",sampleInfo:"यह अभी डेमो है। हम इसके काम करने वाले फीचर्स एक-एक करके बनाएँगे।",teachers:"शिक्षक प्रबंधन",addTeacher:"शिक्षक जोड़ें",teacherName:"शिक्षक का नाम",subject:"विषय",className:"कक्षा",addTeacherButton:"शिक्षक सेव करें",teacherList:"शिक्षकों की सूची",students:"विद्यार्थी प्रबंधन",addStudent:"विद्यार्थी जोड़ें",studentName:"विद्यार्थी का नाम",guardian:"माता-पिता / अभिभावक का नाम",addStudentButton:"विद्यार्थी सेव करें",studentList:"विद्यार्थियों की सूची",noTeachers:"अभी कोई शिक्षक नहीं जोड़ा गया।",noStudents:"अभी कोई विद्यार्थी नहीं जोड़ा गया।",stats:[["स्कूल",""],["चालू स्कूल",""],["लॉक स्कूल",""],["कुल विद्यार्थी","—"]],items:["Pranshi Edu Tech में आपका स्वागत है।","नीचे दिए फॉर्म से अपना पहला स्कूल जोड़ें।","आपकी स्कूल सूची इसी लैपटॉप के ब्राउज़र में सेव होगी।"],buttons:["स्कूल मैनेजमेंट","जल्द आएगा","जल्द आएगा"]},
- pa:{tagline:"ਸਮਾਰਟ ਸਕੂਲ ਮੈਨੇਜਮੈਂਟ",welcome:"ਤੁਹਾਡੇ ਸਕੂਲ ਲਈ ਇੱਕ ਪਲੇਟਫਾਰਮ",sub:"ਡੈਮੋ ਡੈਸ਼ਬੋਰਡ ਖੋਲ੍ਹਣ ਲਈ ਆਪਣੀ ਭੂਮਿਕਾ ਚੁਣੋ।",admin:"ਸੁਪਰ ਐਡਮਿਨ",adminSub:"ਸਕੂਲ ਪ੍ਰਬੰਧਨ",principal:"ਪ੍ਰਿੰਸੀਪਲ",principalSub:"ਸਕੂਲ ਦੀ ਜਾਣਕਾਰੀ",teacher:"ਅਧਿਆਪਕ",teacherSub:"ਕਲਾਸ ਅਤੇ ਹੋਮਵਰਕ",parent:"ਮਾਪੇ",parentSub:"ਬੱਚੇ ਦੀ ਜਾਣਕਾਰੀ",login:"ਡੈਮੋ ਲੌਗਇਨ",open:"ਡੈਸ਼ਬੋਰਡ ਖੋਲ੍ਹੋ",note:"ਇਹ ਸ਼ੁਰੂਆਤੀ ਡੈਮੋ ਹੈ। ਇਸ ਵਿੱਚ ਹਾਲੇ ਅਸਲੀ ਖਾਤੇ ਜਾਂ ਆਨਲਾਈਨ ਡਾਟਾਬੇਸ ਨਹੀਂ ਹਨ। ਸਿਰਫ਼ ਨਮੂਨਾ ਜਾਣਕਾਰੀ ਵਰਤੋ।",role:"ਡੈਸ਼ਬੋਰਡ",welcomeName:"ਜੀ ਆਇਆਂ ਨੂੰ",switch:"ਭੂਮਿਕਾ ਬਦਲੋ",updates:"ਸਕੂਲ ਅੱਪਡੇਟ",actions:"ਤੁਰੰਤ ਕਾਰਵਾਈਆਂ",footer:"Pranshi Edu Tech • ਸ਼ੁਰੂਆਤੀ ਡੈਮੋ • ਡਾਟਾ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ।",addSchool:"ਨਵਾਂ ਸਕੂਲ ਜੋੜੋ",schoolName:"ਸਕੂਲ ਦਾ ਨਾਮ",schoolCity:"ਸ਼ਹਿਰ",schoolExpiry:"ਮਿਆਦ ਪੁੱਗਣ ਦੀ ਤਾਰੀਖ",addButton:"ਸਕੂਲ ਜੋੜੋ",schoolList:"ਸਕੂਲਾਂ ਦੀ ਸੂਚੀ",school:"ਸਕੂਲ",city:"ਸ਼ਹਿਰ",expiry:"ਮਿਆਦ",status:"ਸਥਿਤੀ",action:"ਕਾਰਵਾਈ",active:"ਚਾਲੂ",locked:"ਲੌਕ",lock:"ਲੌਕ ਕਰੋ",unlock:"ਅਨਲੌਕ ਕਰੋ",noSchools:"ਹਾਲੇ ਕੋਈ ਸਕੂਲ ਨਹੀਂ ਜੋੜਿਆ। ਉੱਪਰ ਪਹਿਲਾ ਸਕੂਲ ਜੋੜੋ।",sample:"ਡੈਮੋ ਡੈਸ਼ਬੋਰਡ",sampleInfo:"ਇਹ ਡੈਮੋ ਪ੍ਰੀਵਿਊ ਹੈ। ਅਸੀਂ ਇਸ ਦੇ ਫੀਚਰ ਇੱਕ-ਇੱਕ ਕਰਕੇ ਬਣਾਵਾਂਗੇ।",teachers:"ਅਧਿਆਪਕ ਪ੍ਰਬੰਧਨ",addTeacher:"ਅਧਿਆਪਕ ਜੋੜੋ",teacherName:"ਅਧਿਆਪਕ ਦਾ ਨਾਮ",subject:"ਵਿਸ਼ਾ",className:"ਕਲਾਸ",addTeacherButton:"ਅਧਿਆਪਕ ਸੇਵ ਕਰੋ",teacherList:"ਅਧਿਆਪਕਾਂ ਦੀ ਸੂਚੀ",students:"ਵਿਦਿਆਰਥੀ ਪ੍ਰਬੰਧਨ",addStudent:"ਵਿਦਿਆਰਥੀ ਜੋੜੋ",studentName:"ਵਿਦਿਆਰਥੀ ਦਾ ਨਾਮ",guardian:"ਮਾਪੇ / ਸਰਪ੍ਰਸਤ ਦਾ ਨਾਮ",addStudentButton:"ਵਿਦਿਆਰਥੀ ਸੇਵ ਕਰੋ",studentList:"ਵਿਦਿਆਰਥੀਆਂ ਦੀ ਸੂਚੀ",noTeachers:"ਹਾਲੇ ਕੋਈ ਅਧਿਆਪਕ ਨਹੀਂ ਜੋੜਿਆ।",noStudents:"ਹਾਲੇ ਕੋਈ ਵਿਦਿਆਰਥੀ ਨਹੀਂ ਜੋੜਿਆ।",stats:[["ਸਕੂਲ",""],["ਚਾਲੂ ਸਕੂਲ",""],["ਲੌਕ ਸਕੂਲ",""],["ਕੁੱਲ ਵਿਦਿਆਰਥੀ","—"]],items:["Pranshi Edu Tech ਡੈਮੋ ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ।","ਹੇਠਾਂ ਦਿੱਤੇ ਫਾਰਮ ਨਾਲ ਪਹਿਲਾ ਸਕੂਲ ਜੋੜੋ।","ਸਕੂਲਾਂ ਦੀ ਸੂਚੀ ਇਸ ਲੈਪਟਾਪ ਦੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੇਵ ਰਹੇਗੀ।"],buttons:["ਸਕੂਲ ਪ੍ਰਬੰਧਨ","ਜਲਦੀ ਆਵੇਗਾ","ਜਲਦੀ ਆਵੇਗਾ"]}
+ en:{tagline:"SMART SCHOOL MANAGEMENT",welcome:"One Platform for Your School",sub:"Choose Your Role to Open the Demo Dashboard.",admin:"Super Admin",adminSub:"Manage Schools",principal:"Principal",principalSub:"School Overview",teacher:"Teacher",teacherSub:"Class and Homework",parent:"Parent",parentSub:"Child Updates",login:"Login",open:"Open Dashboard",note:"Browser demo only: accounts and data are saved in this browser on this device. This is not production-grade security and does not sync online.",role:"Dashboard",welcomeName:"Welcome",switch:"Switch Role",updates:"School Updates",actions:"Quick Actions",footer:"Pranshi Edu Tech • Version 20 • Browser Demo",addSchool:"Add New School",schoolName:"School Name",schoolCity:"City",schoolExpiry:"Expiry Date",addButton:"Add School",schoolList:"School List",school:"School",city:"City",expiry:"Expiry Date",status:"Status",action:"Action",active:"Active",locked:"Locked",lock:"Lock",unlock:"Unlock",noSchools:"No schools added yet. Add your first school above.",sample:"Sample Dashboard",sampleInfo:"This section is a demo preview. We will build its working features one by one.",teachers:"Teacher Management",addTeacher:"Add Teacher",teacherName:"Teacher Name",subject:"Subject",className:"Class",addTeacherButton:"Save Teacher",teacherList:"Teacher List",students:"Student Management",addStudent:"Add Student",studentName:"Student Name",guardian:"Parent / Guardian Name",addStudentButton:"Save Student",studentList:"Student List",noTeachers:"No teachers added yet.",noStudents:"No students added yet.",stats:[["Schools",""],["Active Schools",""],["Locked Schools",""],["Total Students","—"]],items:["Welcome to Pranshi Edu Tech.","Add your first school using the form below.","Your school list is saved in this browser on this laptop."],buttons:["School Management","Coming Next","Coming Next"]},
+ hi:{tagline:"स्मार्ट स्कूल मैनेजमेंट",welcome:"आपके स्कूल के लिए एक ही प्लेटफॉर्म",sub:"डेमो डैशबोर्ड खोलने के लिए अपनी भूमिका चुनें।",admin:"सुपर एडमिन",adminSub:"स्कूल मैनेज करें",principal:"प्रिंसिपल",principalSub:"स्कूल की जानकारी",teacher:"शिक्षक",teacherSub:"कक्षा और होमवर्क",parent:"अभिभावक",parentSub:"बच्चे की जानकारी",login:"लॉगिन",open:"डैशबोर्ड खोलें",note:"यह ब्राउज़र डेमो है: अकाउंट और डेटा इसी डिवाइस के ब्राउज़र में सेव होते हैं। यह असली सर्वर-सुरक्षा या ऑनलाइन सिंक नहीं है।",role:"डैशबोर्ड",welcomeName:"स्वागत है",switch:"भूमिका बदलें",updates:"स्कूल अपडेट",actions:"जल्दी करें",footer:"Pranshi Edu Tech • शुरुआती डेमो • डेटा इसी ब्राउज़र में रहता है।",addSchool:"नया स्कूल जोड़ें",schoolName:"स्कूल का नाम",schoolCity:"शहर",schoolExpiry:"एक्सपायरी तारीख",addButton:"स्कूल जोड़ें",schoolList:"स्कूल की सूची",school:"स्कूल",city:"शहर",expiry:"एक्सपायरी तारीख",status:"स्थिति",action:"काम",active:"चालू",locked:"लॉक",lock:"लॉक करें",unlock:"अनलॉक करें",noSchools:"अभी कोई स्कूल नहीं जोड़ा गया है। ऊपर पहला स्कूल जोड़ें।",sample:"डेमो डैशबोर्ड",sampleInfo:"यह अभी डेमो है। हम इसके काम करने वाले फीचर्स एक-एक करके बनाएँगे।",teachers:"शिक्षक प्रबंधन",addTeacher:"शिक्षक जोड़ें",teacherName:"शिक्षक का नाम",subject:"विषय",className:"कक्षा",addTeacherButton:"शिक्षक सेव करें",teacherList:"शिक्षकों की सूची",students:"विद्यार्थी प्रबंधन",addStudent:"विद्यार्थी जोड़ें",studentName:"विद्यार्थी का नाम",guardian:"माता-पिता / अभिभावक का नाम",addStudentButton:"विद्यार्थी सेव करें",studentList:"विद्यार्थियों की सूची",noTeachers:"अभी कोई शिक्षक नहीं जोड़ा गया।",noStudents:"अभी कोई विद्यार्थी नहीं जोड़ा गया।",stats:[["स्कूल",""],["चालू स्कूल",""],["लॉक स्कूल",""],["कुल विद्यार्थी","—"]],items:["Pranshi Edu Tech में आपका स्वागत है।","नीचे दिए फॉर्म से अपना पहला स्कूल जोड़ें।","आपकी स्कूल सूची इसी लैपटॉप के ब्राउज़र में सेव होगी।"],buttons:["स्कूल मैनेजमेंट","जल्द आएगा","जल्द आएगा"]},
+ pa:{tagline:"ਸਮਾਰਟ ਸਕੂਲ ਮੈਨੇਜਮੈਂਟ",welcome:"ਤੁਹਾਡੇ ਸਕੂਲ ਲਈ ਇੱਕ ਪਲੇਟਫਾਰਮ",sub:"ਡੈਮੋ ਡੈਸ਼ਬੋਰਡ ਖੋਲ੍ਹਣ ਲਈ ਆਪਣੀ ਭੂਮਿਕਾ ਚੁਣੋ।",admin:"ਸੁਪਰ ਐਡਮਿਨ",adminSub:"ਸਕੂਲ ਪ੍ਰਬੰਧਨ",principal:"ਪ੍ਰਿੰਸੀਪਲ",principalSub:"ਸਕੂਲ ਦੀ ਜਾਣਕਾਰੀ",teacher:"ਅਧਿਆਪਕ",teacherSub:"ਕਲਾਸ ਅਤੇ ਹੋਮਵਰਕ",parent:"ਮਾਪੇ",parentSub:"ਬੱਚੇ ਦੀ ਜਾਣਕਾਰੀ",login:"ਲੌਗਇਨ",open:"ਡੈਸ਼ਬੋਰਡ ਖੋਲ੍ਹੋ",note:"ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਡੈਮੋ ਹੈ: ਖਾਤੇ ਅਤੇ ਡਾਟਾ ਇਸ ਡਿਵਾਈਸ ਦੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਹੀ ਸੇਵ ਹੁੰਦੇ ਹਨ। ਇਹ ਅਸਲੀ ਸਰਵਰ ਸੁਰੱਖਿਆ ਜਾਂ ਆਨਲਾਈਨ ਸਿੰਕ ਨਹੀਂ ਹੈ।",role:"ਡੈਸ਼ਬੋਰਡ",welcomeName:"ਜੀ ਆਇਆਂ ਨੂੰ",switch:"ਭੂਮਿਕਾ ਬਦਲੋ",updates:"ਸਕੂਲ ਅੱਪਡੇਟ",actions:"ਤੁਰੰਤ ਕਾਰਵਾਈਆਂ",footer:"Pranshi Edu Tech • ਸ਼ੁਰੂਆਤੀ ਡੈਮੋ • ਡਾਟਾ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈ।",addSchool:"ਨਵਾਂ ਸਕੂਲ ਜੋੜੋ",schoolName:"ਸਕੂਲ ਦਾ ਨਾਮ",schoolCity:"ਸ਼ਹਿਰ",schoolExpiry:"ਮਿਆਦ ਪੁੱਗਣ ਦੀ ਤਾਰੀਖ",addButton:"ਸਕੂਲ ਜੋੜੋ",schoolList:"ਸਕੂਲਾਂ ਦੀ ਸੂਚੀ",school:"ਸਕੂਲ",city:"ਸ਼ਹਿਰ",expiry:"ਮਿਆਦ",status:"ਸਥਿਤੀ",action:"ਕਾਰਵਾਈ",active:"ਚਾਲੂ",locked:"ਲੌਕ",lock:"ਲੌਕ ਕਰੋ",unlock:"ਅਨਲੌਕ ਕਰੋ",noSchools:"ਹਾਲੇ ਕੋਈ ਸਕੂਲ ਨਹੀਂ ਜੋੜਿਆ। ਉੱਪਰ ਪਹਿਲਾ ਸਕੂਲ ਜੋੜੋ।",sample:"ਡੈਮੋ ਡੈਸ਼ਬੋਰਡ",sampleInfo:"ਇਹ ਡੈਮੋ ਪ੍ਰੀਵਿਊ ਹੈ। ਅਸੀਂ ਇਸ ਦੇ ਫੀਚਰ ਇੱਕ-ਇੱਕ ਕਰਕੇ ਬਣਾਵਾਂਗੇ।",teachers:"ਅਧਿਆਪਕ ਪ੍ਰਬੰਧਨ",addTeacher:"ਅਧਿਆਪਕ ਜੋੜੋ",teacherName:"ਅਧਿਆਪਕ ਦਾ ਨਾਮ",subject:"ਵਿਸ਼ਾ",className:"ਕਲਾਸ",addTeacherButton:"ਅਧਿਆਪਕ ਸੇਵ ਕਰੋ",teacherList:"ਅਧਿਆਪਕਾਂ ਦੀ ਸੂਚੀ",students:"ਵਿਦਿਆਰਥੀ ਪ੍ਰਬੰਧਨ",addStudent:"ਵਿਦਿਆਰਥੀ ਜੋੜੋ",studentName:"ਵਿਦਿਆਰਥੀ ਦਾ ਨਾਮ",guardian:"ਮਾਪੇ / ਸਰਪ੍ਰਸਤ ਦਾ ਨਾਮ",addStudentButton:"ਵਿਦਿਆਰਥੀ ਸੇਵ ਕਰੋ",studentList:"ਵਿਦਿਆਰਥੀਆਂ ਦੀ ਸੂਚੀ",noTeachers:"ਹਾਲੇ ਕੋਈ ਅਧਿਆਪਕ ਨਹੀਂ ਜੋੜਿਆ।",noStudents:"ਹਾਲੇ ਕੋਈ ਵਿਦਿਆਰਥੀ ਨਹੀਂ ਜੋੜਿਆ।",stats:[["ਸਕੂਲ",""],["ਚਾਲੂ ਸਕੂਲ",""],["ਲੌਕ ਸਕੂਲ",""],["ਕੁੱਲ ਵਿਦਿਆਰਥੀ","—"]],items:["Pranshi Edu Tech ਡੈਮੋ ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ।","ਹੇਠਾਂ ਦਿੱਤੇ ਫਾਰਮ ਨਾਲ ਪਹਿਲਾ ਸਕੂਲ ਜੋੜੋ।","ਸਕੂਲਾਂ ਦੀ ਸੂਚੀ ਇਸ ਲੈਪਟਾਪ ਦੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੇਵ ਰਹੇਗੀ।"],buttons:["ਸਕੂਲ ਪ੍ਰਬੰਧਨ","ਜਲਦੀ ਆਵੇਗਾ","ਜਲਦੀ ਆਵੇਗਾ"]}
 };
 let lang="en",role="admin";
 const STORAGE_KEY="pranshi_demo_schools_v2";
@@ -966,7 +966,7 @@ function v17AddLoginFields(){
   row.insertBefore(pw,row.querySelector("button"));
  }
  const note=document.getElementById("demoNote");
- if(note) note.textContent="Version 20 demo: responsive school dashboard with role-based features. Data is stored in this browser; production-grade security and online sync require a secure server.";
+ if(note) note.textContent="Version 19 demo: responsive school dashboard with role-based notice deletion. Data is stored in this browser; production-grade security and online sync require a secure server.";
 }
 function v17Hash(p){ // lightweight obfuscation only; not cryptographic protection
  let h=2166136261; for(let i=0;i<p.length;i++){h^=p.charCodeAt(i);h=Math.imul(h,16777619);} return "v17_"+(h>>>0).toString(16);
@@ -998,4 +998,200 @@ function v17AccountForm(){
 }
 function v17CreateAccount(){
  if(!v17User || v17User.role!=="admin"){alert("Only Super Admin can create accounts.");return;}
+ const name=document.getElementById("v17NewUserName").value.trim(),loginId=document.getElementById("v17NewUserLogin").value.trim().toLowerCase(),password=document.getElementById("v17NewUserPass").value,accountRole=document.getElementById("v17NewUserRole").value,schoolId=document.getElementById("v17NewUserSchool").value,className=document.getElementById("v17NewUserClass").value.trim();
+ if(!name||!loginId||password.length<6){alert("Name, Login ID and a password of at least 6 characters are required.");return;}
+ if(accountRole!=="admin"&&!schoolId){alert("Please add a school first and select it.");return;}
+ const accounts=v17GetAccounts();
+ if(accounts.some(a=>a.loginId===loginId)){alert("This Login ID already exists.");return;}
+ if(accountRole==="admin" && accounts.some(a=>a.role==="admin")){if(!confirm("A Super Admin already exists. Create another Super Admin?"))return;}
+ accounts.push({id:"acc_"+Date.now(),name,loginId,passwordHash:v17Hash(password),role:accountRole,schoolId:accountRole==="admin"?"__all__":schoolId,className,enabled:true,createdAt:new Date().toISOString().slice(0,10)});
+ v17SaveAccounts(accounts);document.getElementById("v17NewUserName").value="";document.getElementById("v17NewUserLogin").value="";document.getElementById("v17NewUserPass").value="";document.getElementById("v17NewUserClass").value="";v17RenderAccounts();
+}
+function v17RenderAccounts(){
+ const target=document.getElementById("v17AccountTable");if(!target)return;
+ const accounts=v17GetAccounts();
+ target.innerHTML=accounts.length?`<table class="school-table"><thead><tr><th>Name</th><th>Login ID</th><th>Role</th><th>School</th><th>Class</th><th>Status / Action</th></tr></thead><tbody>${accounts.map(a=>`<tr><td>${v17Esc(a.name)}</td><td>${v17Esc(a.loginId)}</td><td>${v17Esc(a.role)}</td><td>${v17Esc(a.role==="admin"?"All Schools":v17AccountSchoolName(a.schoolId))}</td><td>${v17Esc(a.className||"—")}</td><td>${a.enabled?"Active":"Disabled"} <button class="action-btn ${a.enabled?"danger":"edit"}" onclick="v17ToggleAccount('${v17Esc(a.id)}')">${a.enabled?"Disable":"Enable"}</button> <button class="action-btn edit" onclick="v17EditAccount('${v17Esc(a.id)}')">Edit ID / Role</button> <button class="action-btn edit" onclick="v17ResetPassword('${v17Esc(a.id)}')">Reset Password</button> <button class="action-btn danger" onclick="v17DeleteAccount('${v17Esc(a.id)}')">Delete</button></td></tr>`).join("")}</tbody></table>`:`<div class="empty">No accounts created yet.</div>`;
+}
+function v17ToggleAccount(id){
+ if(!v17User||v17User.role!=="admin")return;
+ const a=v17GetAccounts();const target=a.find(x=>x.id===id);if(!target)return;
+ if(target.role==="admin"&&target.id===v17User.id){alert("You cannot disable the currently logged-in Super Admin.");return;}
+ target.enabled=!target.enabled;v17SaveAccounts(a);v17RenderAccounts();
+}
+function v17ResetPassword(id){
+ if(!v17User||v17User.role!=="admin")return;
+ const pass=prompt("Enter new temporary password (minimum 6 characters):");if(pass===null)return;if(pass.length<6){alert("Password must be at least 6 characters.");return;}
+ const a=v17GetAccounts(),target=a.find(x=>x.id===id);if(!target)return;target.passwordHash=v17Hash(pass);v17SaveAccounts(a);alert("Password updated. Share it privately with that user.");
+}
+
+function v17EditAccount(id){
+ if(!v17User||v17User.role!=="admin"){alert("Only Super Admin can edit accounts.");return;}
+ const accounts=v17GetAccounts(),a=accounts.find(x=>x.id===id);if(!a)return;
+ const name=prompt("Full name:",a.name);if(name===null)return;if(!name.trim()){alert("Name cannot be empty.");return;}
+ const loginId=prompt("Login ID:",a.loginId);if(loginId===null)return;const cleanLogin=loginId.trim().toLowerCase();if(!cleanLogin){alert("Login ID cannot be empty.");return;}if(accounts.some(x=>x.id!==id&&x.loginId===cleanLogin)){alert("This Login ID already exists.");return;}
+ const roleHelp="Enter role exactly: management, principal, teacher, parent, admin";const role=prompt(roleHelp,a.role);if(role===null)return;const cleanRole=role.trim().toLowerCase();if(!["management","principal","teacher","parent","admin"].includes(cleanRole)){alert("Invalid role. No changes saved.");return;}
+ if(a.id===v17User.id&&cleanRole!=="admin"){alert("You cannot change your own Super Admin role.");return;}
+ let schoolId=a.schoolId;
+ if(cleanRole!=="admin"){
+  const schools=getSchools();const options=schools.map(x=>x.id+" = "+x.name).join("\n");
+  const chosen=prompt("Enter School ID from this list (or __default__ for Legacy / Default School):\n"+options,schoolId||"__default__");if(chosen===null)return;schoolId=chosen.trim();
+  if(schoolId!=="__default__"&&!schools.some(x=>String(x.id)===schoolId)){alert("School ID not found. No changes saved.");return;}
+ }
+ let className=a.className||"";if(cleanRole==="teacher") {const c=prompt("Class for Teacher (e.g. 5-A):",className);if(c===null)return;className=c.trim();}
+ a.name=name.trim();a.loginId=cleanLogin;a.role=cleanRole;a.schoolId=cleanRole==="admin"?"__all__":schoolId;a.className=className;
+ v17SaveAccounts(accounts);v17RenderAccounts();alert("Account details updated. If you changed your own Login ID, use the new ID next time you log in.");
+}
+function v17DeleteAccount(id){
+ if(!v17User||v17User.role!=="admin"){alert("Only Super Admin can delete accounts.");return;}
+ const accounts=v17GetAccounts(),a=accounts.find(x=>x.id===id);if(!a)return;
+ if(a.id===v17User.id){alert("You cannot delete the currently logged-in Super Admin account.");return;}
+ if(a.role==="admin"&&accounts.filter(x=>x.role==="admin"&&x.enabled).length<=1){alert("Create and enable another Super Admin before deleting the last active Super Admin.");return;}
+ if(!confirm('Permanently delete login account "'+a.loginId+'"? This does not delete the school records.'))return;
+ v17SaveAccounts(accounts.filter(x=>x.id!==id));v17RenderAccounts();
+}
+
+function v17SwitchSchool(){
+ if(!v17User||v17User.role!=="admin")return;
+ v17CurrentSchoolId=document.getElementById("v17SwitchSchool").value||"__default__";localStorage.setItem(V17_ACTIVE_KEY,v17CurrentSchoolId);renderAdmin();
+}
+const v17OldRenderAdmin=renderAdmin;
+renderAdmin=function(){
+ v17OldRenderAdmin();
+ if(!v17User||v17User.role!=="admin")return;
+ const w=document.getElementById("roleWorkspace");if(!w)return;
+ w.insertAdjacentHTML("beforeend",v17AccountForm());
+ const sel=document.getElementById("v17SwitchSchool");if(sel)sel.value=v17CurrentSchoolId;
+ v17RenderAccounts();
+};
+const v17OldToggleSchool=toggleSchool;
+toggleSchool=function(id){
+ if(!v17User||v17User.role!=="admin"){alert("Only Super Admin can lock/unlock schools.");return;}
+ v17OldToggleSchool(id);
+};
+const v17OldLogin = login;
+login=function(){
+ v17AddLoginFields();
+ const loginId=(document.getElementById("nameInput")?.value||"").trim().toLowerCase();
+ const password=document.getElementById("passwordInput")?.value||"";
+ if(Date.now()<v17LockUntil){alert("Too many failed attempts. Try again in a short while.");return;}
+ const accounts=v17GetAccounts();
+ if(!accounts.length){
+  if(role!=="admin"){alert("First create the Super Admin account. Select Super Admin and set a login ID and password.");return;}
+  const name=(document.getElementById("nameInput")?.value||"").trim();
+  if(!name||password.length<6){alert("First setup: enter Super Admin Login ID in the name box and a password of at least 6 characters.");return;}
+  const first={id:"super_"+Date.now(),name:"Super Admin",loginId,passwordHash:v17Hash(password),role:"admin",schoolId:"__all__",className:"",enabled:true,createdAt:new Date().toISOString().slice(0,10)};
+  v17SaveAccounts([first]);v17User=first;v17CurrentSchoolId="__default__";localStorage.setItem(V17_ACTIVE_KEY,v17CurrentSchoolId);v17BadAttempts=0;
+ }else{
+  const user=accounts.find(a=>a.loginId===loginId&&a.passwordHash===v17Hash(password)&&a.enabled);
+  if(!user){v17BadAttempts++;if(v17BadAttempts>=5){v17LockUntil=Date.now()+30000;v17BadAttempts=0;}alert("Login ID or password is incorrect, or the account is disabled.");return;}
+  const school=getSchools().find(x=>String(x.id)===String(user.schoolId));
+  if(user.role!=="admin"&&school?.locked){alert("This school is locked by Super Admin. Contact Super Admin.");return;}
+  if(user.role==="admin"){
+   if(role!=="admin"){alert("This account is Super Admin. Select Super Admin role to continue.");return;}
+   v17CurrentSchoolId=localStorage.getItem(V17_ACTIVE_KEY)||"__default__";
+  }else{
+   if(role!==user.role){alert("Please select the role assigned to your account: "+user.role);return;}
+   v17CurrentSchoolId=user.schoolId;localStorage.setItem(V17_ACTIVE_KEY,v17CurrentSchoolId);
+   if(user.role==="teacher"){
+    const teacher=getRecords("pranshi_demo_teachers").find(t=>String(t.name||"").trim().toLowerCase()===String(user.name||"").trim().toLowerCase());
+    if(teacher && teacher.className) user.className=teacher.className;
+   }
+  }
+  v17User=user;v17BadAttempts=0;
+ }
+ currentUserName=v17User.name;
+ // Teacher identity must match the account, not just a free-form name.
+ document.getElementById("nameInput").value=v17User.loginId;
+ document.getElementById("loginSection").classList.add("hidden");document.getElementById("dashboard").classList.remove("hidden");
+ document.getElementById("dashRole").textContent=words[lang][v17User.role]||v17User.role;
+ document.getElementById("dashTitle").textContent=(words[lang].welcomeName||"Welcome")+", "+v17User.name+"!";
+ renderDashboard();v17LastActivity=Date.now();window.scrollTo(0,0);
+};
+const v17OldCurrentTeacher=v16CurrentTeacher;
+v16CurrentTeacher=function(){
+ if(!v17User||v17User.role!=="teacher")return null;
+ const rows=getRecords("pranshi_demo_teachers");
+ return rows.find(x=>String(x.name||"").trim().toLowerCase()===String(v17User.name||"").trim().toLowerCase())||null;
+};
+const v17OldLogout=logout;
+logout=function(){
+ v17User=null;currentUserName="";document.getElementById("passwordInput")&&(document.getElementById("passwordInput").value="");
+ v17OldLogout();
+};
+function v17AutoLock(){
+ if(!v17User||document.getElementById("dashboard").classList.contains("hidden"))return;
+ if(Date.now()-v17LastActivity>10*60*1000){alert("Session locked after 10 minutes of inactivity. Please sign in again.");logout();}
+}
+["click","keydown","mousemove","touchstart"].forEach(ev=>document.addEventListener(ev,()=>{v17LastActivity=Date.now();},{passive:true}));
+setInterval(v17AutoLock,15000);
+document.addEventListener("DOMContentLoaded",v17AddLoginFields);
+v17AddLoginFields();
+
+
+/* VERSION 20 is based on Version 19. VERSION 19: notice deletion is available to Principal, School Management (school admin), and Super Admin only. */
+function v19CanDeleteNotices(){return !!v17User && ["admin","management","principal"].includes(v17User.role);}
+function v19DeleteNoticeRecord(target){
+ if(!v19CanDeleteNotices()){alert("Only the Principal, School Management Admin, or Super Admin can delete notices.");return;}
+ const confirmText=lang==="hi"?"क्या आप यह नोटिस हमेशा के लिए हटाना चाहते हैं?":lang==="pa"?"ਕੀ ਤੁਸੀਂ ਇਹ ਨੋਟਿਸ ਪੱਕੇ ਤੌਰ 'ਤੇ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?":"Delete this notice permanently? This cannot be undone.";
+ if(!confirm(confirmText))return;
+ const rows=getRecords("pranshi_demo_notices");
+ let idx=rows.findIndex(x=>x===target);
+ if(idx<0)idx=rows.findIndex(x=>String(x.title||"")===String(target.title||"")&&String(x.message||"")===String(target.message||"")&&String(x.date||"")===String(target.date||"")&&String(x.audience||"")===String(target.audience||"")&&String(x.target||"")===String(target.target||""));
+ if(idx<0){alert("Notice was not found. Refresh the dashboard and try again.");return;}
+ rows.splice(idx,1);saveRecords("pranshi_demo_notices",rows);
+ if(role==="management")renderManagementDashboard();else if(role==="admin")renderAdmin();else renderPrincipal();
+}
+function v19DecoratePrincipalNotices(){
+ const table=document.querySelector("#noticeRows table");
+ if(!table||!v19CanDeleteNotices())return;
+ const head=table.querySelector("thead tr");if(head&&!head.querySelector("[data-v19-notice-action]")){const th=document.createElement("th");th.textContent="Manage";th.setAttribute("data-v19-notice-action","1");head.appendChild(th);}
+ const rows=getRecords("pranshi_demo_notices").slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+ [...table.querySelectorAll("tbody tr")].forEach((tr,i)=>{
+  if(tr.querySelector(".notice-delete-btn"))return;
+  const n=rows[i];if(!n)return;const td=document.createElement("td");const b=document.createElement("button");b.type="button";b.className="notice-delete-btn";b.textContent="🗑 Delete";b.setAttribute("aria-label","Delete notice: "+(n.title||"Notice"));b.addEventListener("click",()=>v19DeleteNoticeRecord(n));td.appendChild(b);tr.appendChild(td);
+ });
+}
+const v19OldRenderOpsRows=renderOpsRows;
+renderOpsRows=function(){v19OldRenderOpsRows();v19DecoratePrincipalNotices();};
+const v19OldRenderAdmin=renderAdmin;
+renderAdmin=function(){
+ v19OldRenderAdmin();
+ if(!v19CanDeleteNotices())return;
+ const w=document.getElementById("roleWorkspace");if(!w)return;
+ const notices=getRecords("pranshi_demo_notices").slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+ const box=document.createElement("div");box.className="section-card";box.innerHTML='<h3>School Notice Control</h3><p class="mini-note">Super Admin can manage notices in the currently selected school context.</p>';
+ if(!notices.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No notices in this school context yet.";box.appendChild(empty);}
+ else {
+  const wrap=document.createElement("div");wrap.className="table-wrap";
+  const table=document.createElement("table");table.className="school-table";
+  table.innerHTML='<thead><tr><th>Title</th><th>Message</th><th>Date</th><th>Action</th></tr></thead><tbody></tbody>';
+  const tbody=table.querySelector("tbody");
+  notices.forEach(n=>{const tr=document.createElement("tr");[n.title||"Notice",n.message||"",n.date||"—"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});const td=document.createElement("td");const b=document.createElement("button");b.type="button";b.className="notice-delete-btn";b.textContent="🗑 Delete";b.addEventListener("click",()=>v19DeleteNoticeRecord(n));td.appendChild(b);tr.appendChild(td);tbody.appendChild(tr);});
+  wrap.appendChild(table);box.appendChild(wrap);
+ }
+ w.appendChild(box);
+};
+const v19OldRenderManagementDashboard=renderManagementDashboard;
+renderManagementDashboard=function(){
+ v19OldRenderManagementDashboard();
+ if(!v19CanDeleteNotices())return;
+ const sections=[...document.querySelectorAll("#roleWorkspace .section-card")];
+ const section=sections.find(el=>(el.querySelector("h3")?.textContent||"").toLowerCase().includes("school notices"));
+ if(!section)return;
+ const hint=document.createElement("div");hint.className="notice-manage-hint";hint.textContent="🔐 Admin permission: you can remove notices from this school";section.insertBefore(hint,section.children[1]||null);
+ const all=getRecords("pranshi_demo_notices").slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+ const items=[...section.querySelectorAll(".item")];
+ items.forEach(item=>{
+  if(item.querySelector(".notice-delete-btn"))return;
+  const title=item.querySelector("b")?.textContent?.replace(/\s+(NEW|OLDER)$/i,"").trim()||"";
+  const msg=item.querySelector("span")?.textContent?.trim()||"";
+  const n=all.find(x=>String(x.title||"Notice")===title&&String(x.message||"")===msg);
+  if(!n)return;
+  const b=document.createElement("button");b.type="button";b.className="notice-delete-btn";b.textContent="🗑 Delete notice";b.addEventListener("click",()=>v19DeleteNoticeRecord(n));item.appendChild(b);
+ });
+};
+
+setLanguage("en");
+</script>
+</body>
 </html>
