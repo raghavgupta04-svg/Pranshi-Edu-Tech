@@ -111,9 +111,9 @@ footer{max-width:1240px}
    <button class="role" data-role="parent" onclick="chooseRole('parent')"><span class="emoji">👨‍👩‍👧</span><strong id="roleParent">Parent</strong><small id="roleParentSub">Child Updates</small></button>
   </div>
   <div class="panel">
-   <h3 id="loginTitle">Login / लॉगिन</h3>
-   <div class="loginrow"><input id="nameInput" placeholder="Login ID / लॉगिन आईडी" autocomplete="username"><button onclick="login()" id="loginButton">Open Dashboard</button></div>
-   <div class="notice" id="demoNote">Phase 1 Demo: School, teacher, student, attendance, homework, notices and fee management. Demo data stays in this browser; real secure accounts and online sync are not connected.</div>
+   <h3 id="loginTitle">Secure Login / पहली बार अकाउंट बनाएँ</h3>
+   <div class="loginrow"><input id="nameInput" placeholder="Create Login ID (first setup) / Login ID" autocomplete="username"><input id="passwordInput" type="password" placeholder="Create password (min 6 characters) / Password" autocomplete="current-password" aria-label="Password"><button type="button" onclick="login()" id="loginButton">Create Account / Login</button></div>
+   <div class="notice" id="demoNote">First time? Select Super Admin, enter a Login ID and create a password of at least 6 characters. This creates the first account on this browser. Later, use the same Login ID and password. This is a browser-based pilot; secure online accounts and cloud sync are not connected yet.</div>
   </div>
  </section>
  <section id="dashboard" class="hidden">
@@ -123,7 +123,7 @@ footer{max-width:1240px}
   </div>
  </section>
 </main>
-<footer id="footerText">Pranshi Edu Tech • Version 14 • LocalStorage Demo</footer>
+<footer id="footerText">Pranshi Edu Tech • Version 20 • Browser Pilot</footer>
 <script>
 const words={
  en:{tagline:"SMART SCHOOL MANAGEMENT",welcome:"One Platform for Your School",sub:"Choose Your Role to Open the Demo Dashboard.",admin:"Super Admin",adminSub:"Manage Schools",principal:"Principal",principalSub:"School Overview",teacher:"Teacher",teacherSub:"Class and Homework",parent:"Parent",parentSub:"Child Updates",login:"Login",open:"Open Dashboard",note:"Browser demo only: accounts and data are saved in this browser on this device. This is not production-grade security and does not sync online.",role:"Dashboard",welcomeName:"Welcome",switch:"Switch Role",updates:"School Updates",actions:"Quick Actions",footer:"Pranshi Edu Tech • Version 20 • Browser Demo",addSchool:"Add New School",schoolName:"School Name",schoolCity:"City",schoolExpiry:"Expiry Date",addButton:"Add School",schoolList:"School List",school:"School",city:"City",expiry:"Expiry Date",status:"Status",action:"Action",active:"Active",locked:"Locked",lock:"Lock",unlock:"Unlock",noSchools:"No schools added yet. Add your first school above.",sample:"Sample Dashboard",sampleInfo:"This section is a demo preview. We will build its working features one by one.",teachers:"Teacher Management",addTeacher:"Add Teacher",teacherName:"Teacher Name",subject:"Subject",className:"Class",addTeacherButton:"Save Teacher",teacherList:"Teacher List",students:"Student Management",addStudent:"Add Student",studentName:"Student Name",guardian:"Parent / Guardian Name",addStudentButton:"Save Student",studentList:"Student List",noTeachers:"No teachers added yet.",noStudents:"No students added yet.",stats:[["Schools",""],["Active Schools",""],["Locked Schools",""],["Total Students","—"]],items:["Welcome to Pranshi Edu Tech.","Add your first school using the form below.","Your school list is saved in this browser on this laptop."],buttons:["School Management","Coming Next","Coming Next"]},
@@ -966,7 +966,7 @@ function v17AddLoginFields(){
   row.insertBefore(pw,row.querySelector("button"));
  }
  const note=document.getElementById("demoNote");
- if(note) note.textContent="Version 19 demo: responsive school dashboard with role-based notice deletion. Data is stored in this browser; production-grade security and online sync require a secure server.";
+ if(note) note.textContent="First time? Select Super Admin, enter a Login ID and create a password of at least 6 characters. This creates the first account on this browser. Later, use the same Login ID and password. This is a browser-based pilot; secure online accounts and cloud sync are not connected yet.";
 }
 function v17Hash(p){ // lightweight obfuscation only; not cryptographic protection
  let h=2166136261; for(let i=0;i<p.length;i++){h^=p.charCodeAt(i);h=Math.imul(h,16777619);} return "v17_"+(h>>>0).toString(16);
